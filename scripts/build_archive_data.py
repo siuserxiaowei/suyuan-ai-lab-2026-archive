@@ -44,7 +44,33 @@ WXID_SUFFIX_RE = re.compile(r'（[^（）]*?(?:wxid_|@chatroom|[A-Za-z0-9_-]{3,}
 RAW_WXID_RE = re.compile(r'\bwxid_[a-zA-Z0-9_]+\b')
 
 
-def clean_name(display_name, username, member_map):
+HISTORICAL_REMARK_ALIASES = {
+    "夙愿学长 北京词元共振智能科技有限公司": "夙愿",
+    "夙愿学长 北京词元共振 苏鑫清": "夙愿",
+    "夙愿学长 北京词元共振": "夙愿",
+    "Handsome（人多，回复慢））": "Handsome",
+    "Handsome（人多，回复慢）": "Handsome",
+    "蓝瑙河 【AIP学员2】\r\r【】": "蓝瑙河",
+    "蓝瑙河 【AIP学员2】\n\n【】": "蓝瑙河",
+    "蓝瑙河 【AIP学员2】": "蓝瑙河",
+    "燕莱【减脂学员18】": "燕莱",
+    "薇冷 Violet 黄德翔": "薇冷 Violet.ai",
+    "小鱼推的写数分": "夏日微风（Silas）",
+    "都督matlab": "都督",
+    "闫（yán） 小林": "小林",
+}
+
+
+def replace_remarks(s, remark_replacements):
+    if not s or not remark_replacements:
+        return s
+    for rem, nick in remark_replacements:
+        if rem in s:
+            s = s.replace(rem, nick)
+    return s
+
+
+def clean_name(display_name, username, member_map, remark_replacements=None):
     if username and username in member_map and member_map[username]:
         name = member_map[username]
     else:
@@ -56,7 +82,7 @@ def clean_name(display_name, username, member_map):
         inner = name[idx + 1:-1]
         if inner == username or inner.startswith("wxid_") or re.fullmatch(r'[A-Za-z0-9_.-]+', inner):
             name = name[:idx].strip()
-    name = name.strip()
+    name = replace_remarks(name.strip(), remark_replacements or [])
     if not name or name.startswith("wxid_"):
         return "群成员"
     return name
@@ -143,9 +169,11 @@ def parse_xml_safe(xml_str):
             return None
 
 
-def parse_system_msg(raw):
+def parse_system_msg(raw, member_map=None, remark_replacements=None):
     if not raw:
         return ""
+    member_map = member_map or {}
+    remark_replacements = remark_replacements or []
     if "<sysmsg" in raw:
         root = parse_xml_safe(raw)
         if root is not None:
@@ -157,28 +185,42 @@ def parse_system_msg(raw):
                 if plain:
                     links[lname] = plain
                 else:
-                    nicks = [m.findtext("nickname") or "" for m in lk.findall(".//member")]
-                    nicks = [n for n in nicks if n]
+                    nicks = []
+                    for mem in lk.findall(".//member"):
+                        u = (mem.findtext("username") or "").strip()
+                        n = member_map.get(u) if u and u in member_map else (mem.findtext("nickname") or "").strip()
+                        n = replace_remarks(n, remark_replacements)
+                        if n:
+                            nicks.append(n)
                     if nicks:
                         links[lname] = "、".join(nicks)
             def repl(m):
                 key = m.group(1)
                 return links.get(key, "")
             res = re.sub(r'\$([a-zA-Z0-9_]+)\$', repl, tmpl)
-            res = clean_text(res)
+            res = clean_text(replace_remarks(res, remark_replacements))
             if res:
                 return res
     # Strip tags fallback
     txt = strip_xml_tags(raw)
-    return clean_text(txt)[:300]
+    return clean_text(replace_remarks(txt, remark_replacements))[:300]
 
 
-def parse_pat_msg(raw_xml):
+def parse_pat_msg(raw_xml, member_map=None, remark_replacements=None):
+    member_map = member_map or {}
+    remark_replacements = remark_replacements or []
     root = parse_xml_safe(raw_xml)
     if root is not None:
+        tpl = root.findtext(".//patinfo/template")
+        if tpl:
+            def repl(m):
+                uid = m.group(1)
+                return member_map.get(uid, "群成员")
+            s = re.sub(r'\$\{([^}]+)\}', repl, tpl)
+            return clean_text(replace_remarks(s, remark_replacements))
         t = root.findtext(".//title")
         if t:
-            return clean_text(t)
+            return clean_text(replace_remarks(t, remark_replacements))
     return "拍了拍"
 
 
@@ -282,6 +324,34 @@ def clean_refer_content(refer_content, refer_type):
 def process_image_task(args):
     src_path, key = args
     ext = os.path.splitext(src_path)[1].lower()
+    if ext == ".gif":
+        dst_full = os.path.join(IMG_FULL_DIR, f"{key}.gif")
+        dst_thumb = os.path.join(IMG_THUMB_DIR, f"{key}.webp")
+        if os.path.exists(dst_full) and os.path.exists(dst_thumb) and os.path.getsize(dst_full) > 0:
+            try:
+                with Image.open(dst_full) as im:
+                    w, h = im.size
+                return key, {
+                    "full": f"media/images/{key}.gif",
+                    "thumb": f"media/thumbs/{key}.webp",
+                    "w": w, "h": h, "animated": True
+                }
+            except Exception:
+                pass
+    else:
+        dst_full = os.path.join(IMG_FULL_DIR, f"{key}.webp")
+        dst_thumb = os.path.join(IMG_THUMB_DIR, f"{key}.webp")
+        if os.path.exists(dst_full) and os.path.exists(dst_thumb) and os.path.getsize(dst_full) > 0:
+            try:
+                with Image.open(dst_full) as im:
+                    fw, fh = im.size
+                return key, {
+                    "full": f"media/images/{key}.webp",
+                    "thumb": f"media/thumbs/{key}.webp",
+                    "w": fw, "h": fh, "animated": False
+                }
+            except Exception:
+                pass
     if not os.path.exists(src_path):
         return key, None
 
@@ -356,10 +426,17 @@ def process_image_task(args):
 
 
 def process_video(src_path, key):
-    if not os.path.exists(src_path):
-        return None
     dst_vid = os.path.join(VID_DIR, f"{key}.mp4")
     dst_poster = os.path.join(VID_POSTER_DIR, f"{key}.webp")
+    if os.path.exists(dst_vid) and os.path.getsize(dst_vid) > 0:
+        return {
+            "full": f"media/videos/{key}.mp4",
+            "poster": f"media/posters/{key}.webp" if os.path.exists(dst_poster) else "",
+            "size": os.path.getsize(dst_vid),
+            "available": True
+        }
+    if not os.path.exists(src_path):
+        return None
     shutil.copy2(src_path, dst_vid)
     # Extract poster frame via ffmpeg
     poster_rel = ""
@@ -387,12 +464,21 @@ def main():
     with open(MEMBERS_JSON, "r", encoding="utf-8") as f:
         members_data = json.load(f)
 
+    # ALWAYS use public WeChat nick_name, NEVER private remark/display_name
     member_map = {}
+    remark_pairs = dict(HISTORICAL_REMARK_ALIASES)
+    owner_nick = "夙愿"
     for mem in members_data.get("members", []):
         u = mem.get("username", "")
-        dn = mem.get("display_name") or mem.get("nick_name") or mem.get("remark") or ""
-        if u and dn:
-            member_map[u] = dn
+        nick = (mem.get("nick_name") or "").strip()
+        rem = (mem.get("remark") or "").strip()
+        if u and nick:
+            member_map[u] = nick
+        if mem.get("is_owner") and nick:
+            owner_nick = nick
+        if rem and nick and rem != nick:
+            remark_pairs[rem] = nick
+    remark_replacements = sorted(remark_pairs.items(), key=lambda kv: -len(kv[0]))
 
     items = raw_data["items"]
     print(f"Loaded {len(items)} messages, {len(member_map)} member names.")
@@ -448,7 +534,7 @@ def main():
         hour = str(dt_obj.hour)
 
         sender_raw = m.get("sender") or ""
-        sender = clean_name(m.get("sender_display_name") or "", sender_raw, member_map)
+        sender = clean_name(m.get("sender_display_name") or "", sender_raw, member_map, remark_replacements)
         sid = str(m.get("server_id") or "")
         mfiles = m.get("media_files") or []
 
@@ -495,7 +581,7 @@ def main():
             rtxt = clean_text(q.get("reply_text") or "")
             rec["text"] = rtxt
             rec["quote"] = {
-                "sender": clean_text(q.get("refer_sender") or ""),
+                "sender": clean_text(replace_remarks(q.get("refer_sender") or "", remark_replacements)),
                 "text": clean_refer_content(q.get("refer_content") or "", q.get("refer_type")),
                 "ref_sid": parse_quote_ref_sid(q.get("raw_xml") or "")
             }
@@ -596,7 +682,8 @@ def main():
                     base_fn = os.path.basename(mfiles[0])
                     if base_fn not in file_cache:
                         dst = os.path.join(FILES_DIR, base_fn)
-                        shutil.copy2(src, dst)
+                        if not os.path.exists(dst):
+                            shutil.copy2(src, dst)
                         file_cache[base_fn] = f"media/files/{base_fn}"
                     fmedia["available"] = True
                     fmedia["url"] = file_cache[base_fn]
@@ -634,7 +721,9 @@ def main():
                 if os.path.exists(src):
                     bfn = os.path.basename(mfiles[0])
                     if bfn not in voice_cache:
-                        shutil.copy2(src, os.path.join(VOICE_DIR, bfn))
+                        vdst = os.path.join(VOICE_DIR, bfn)
+                        if not os.path.exists(vdst):
+                            shutil.copy2(src, vdst)
                         voice_cache[bfn] = f"media/voices/{bfn}"
                     rec["media"] = {"url": voice_cache[bfn], "available": True}
                     gallery_voices.append({
@@ -660,12 +749,12 @@ def main():
         elif kind == "Pat":
             rec["type"] = "pat"
             rec["sender"] = ""
-            rec["text"] = parse_pat_msg(c["Pat"].get("raw_xml") or "")
+            rec["text"] = parse_pat_msg(c["Pat"].get("raw_xml") or "", member_map, remark_replacements)
 
         elif kind == "System":
             rec["type"] = "system"
             rec["sender"] = ""
-            rec["text"] = parse_system_msg(c["System"])
+            rec["text"] = parse_system_msg(c["System"], member_map, remark_replacements)
 
         elif kind == "Transfer":
             tr = c["Transfer"]
@@ -779,7 +868,7 @@ def main():
     # Write meta.json
     meta = {
         "group_name": "【续费中】夙愿的AI实验室2026",
-        "owner": "夙愿学长 北京词元共振 苏鑫清",
+        "owner": owner_nick,
         "member_count": members_data.get("member_count", 411),
         "latest_announcement": members_data.get("announcement", ""),
         "announcements": announcements,
