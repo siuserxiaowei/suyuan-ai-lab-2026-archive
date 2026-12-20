@@ -1,0 +1,1889 @@
+{
+  "annual_thesis": "截至2026年12月20日，夙愿的AI实验室2026已有411名成员，339人留下27908条消息，分享了510个去重链接。这一年，群友从用Claude Code清理电脑、用Manus做调研，逐步走到自己开发工具、调度多个Agent、为企业同事搭建AI助手。随着模型能力提升，讨论的重心也从怎样写提示词、怎样部署工具，转向怎样定义问题、积累可复用的经验、控制成本和验收结果。最有说服力的变化发生在成员之间，有人从安装软件都犯难走到小程序上线，也有人在看完群友的演示后，连夜做出了自己的视频审片台。",
+  "evolution_arcs": [
+    {
+      "phase": "Q1",
+      "period": "2026.01–03",
+      "theme": "从聊天框走向能动手的Agent",
+      "shift": "1月，群友用Claude Code处理本地文件，用Manus并行调研，开始分享上下文工程和Skills。2月到3月，OpenClaw引发部署热潮，随后出现记忆同步、后台运行、费用和实际用途的争论。群友逐渐学会先判断自己有没有持续运行的任务，再决定是否值得养一只「小龙虾」。"
+    },
+    {
+      "phase": "Q2",
+      "period": "2026.04–06",
+      "theme": "把个人经验做成可复用的工作流",
+      "shift": "随着Codex、Hermes和各类Skills进入日常工作，群友开始尝试用grill-me澄清需求，让不同模型分别负责规划、执行和审查。有人把公司LOGO转化为整套文档设计规范，有人通过飞书机器人让同事调用本地Agent。讨论开始聚焦怎样把自己已经做成功的事情稳定地再做一遍。"
+    },
+    {
+      "phase": "Q3",
+      "period": "2026.07–09",
+      "theme": "多Agent协作进入真实项目",
+      "shift": "群友开始让主会话负责规划和派工，用独立会话、任务文档和跨设备协作推进长任务，再由人验收。曲直分享了为40多名同事搭建AI助手的实践，随后上线小程序「照面留念」。当越来越多人能用AI做出产品，群里也开始追问效率提升怎样传导到营收、利润和用户体验。"
+    },
+    {
+      "phase": "Q4",
+      "period": "2026.10–12",
+      "theme": "放手执行，认真验收",
+      "shift": "Grok Bot等工具拓展了远程调度的可能，模型更新也促使群友重新检查旧提示词和Skills。11月分享会集中讨论上下文管理、Token消耗和自媒体工作台，12月进一步探索怎样用测试、画面对照和外部工具验收复杂任务。成员开始把提出修改意见、记录修改理由、改进下一次执行也做进工作流。"
+    }
+  ],
+  "knowledge_pillars": [
+    {
+      "id": "context",
+      "title": "把问题说清楚",
+      "subtitle": "让AI理解背景、目标和判断好坏的标准",
+      "key_tools": [
+        "Claude Code",
+        "ChatGPT",
+        "Manus",
+        "grill-me",
+        "Superpowers"
+      ],
+      "takeaways": [
+        "提问前写清当前情况、已经做过什么、尝试过哪些方法，以及希望得到什么答案。",
+        "需求还模糊时，先用grill-me或Superpowers的头脑风暴功能，让AI逐项追问关键取舍。",
+        "开始调研前列出必须回答的细节和预期交付形式，避免任务自动跑完却偏离目标。",
+        "把满意和不满意的样本一起交给AI，让它提炼评价标准，预判可能出错的地方，再开始执行。"
+      ],
+      "representative_links": [
+        {
+          "title": "写给普通人的上下文工程完全指南：让每一次 AI 对话都能复利",
+          "url": "https://mp.weixin.qq.com/s/c0OB9zjuiKZ0y3dDmYjhZw"
+        },
+        {
+          "title": "终于找到让 AI 一次就输出满意答案的技巧",
+          "url": "https://mp.weixin.qq.com/s/r0Mjgtfy6ucQPfxa2Wu97w"
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "让做过的事成为下一次的经验",
+      "subtitle": "用本地知识库、记忆文档和Skills积累自己的工作方法",
+      "key_tools": [
+        "Obsidian",
+        "飞书",
+        "ima",
+        "Claude Code",
+        "skill-creator"
+      ],
+      "takeaways": [
+        "从一次成功的AI对话中提取具体情境、关键发现、有效原因和下次做法，保留能够迁移到其他任务的原则。",
+        "把写作、主业和每周任务分开存放，让不同Agent按需读取，完成后把新经验写回对应目录。",
+        "遇到重复劳动，先明确理想效果，再去GitHub试用已有Skills，最后用skill-creator组合出适合自己的版本。",
+        "把只在特定项目中使用的Skill装在项目目录内，模型升级后重新测试旧规则和技能是否仍然有帮助。"
+      ],
+      "representative_links": [
+        {
+          "title": "Agent Skills (Claude Skills) 详细攻略，一期视频精通",
+          "url": "https://b23.tv/Bv5ZhEu"
+        },
+        {
+          "title": "我们花了两天时间，终于造出了能自我进化的Skills管理器。",
+          "url": "https://mp.weixin.qq.com/s/hCN9UV_R4YVIz9AI6gyOrQ"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "给Agent选对岗位",
+      "subtitle": "从实际任务出发，权衡常驻运行、远程操作和使用成本",
+      "key_tools": [
+        "OpenClaw",
+        "Hermes",
+        "Claude Code",
+        "Grok Bot",
+        "Mac mini",
+        "save-my-tokens"
+      ],
+      "takeaways": [
+        "先列出需要定时执行、主动提醒或远程操作的任务，用已有电脑验证需求，再考虑购买专用设备。",
+        "部署新Agent后，用真实任务检查消息同步、记忆保持、断线恢复和文件访问，记录哪些环节仍需人工介入。",
+        "让高成本模型负责方案和关键判断，把边界明确的执行任务交给经过实测的其他模型。",
+        "定期检查闲置的MCP、Skills和过长的会话，精简重复上下文，并比较调整前后的额度消耗与交付质量。"
+      ],
+      "representative_links": [
+        {
+          "title": "OpenClaw 和 Claude Code 的本质分歧",
+          "url": "https://mp.weixin.qq.com/s/qa1J3KglD8ITh75NrfbfGA"
+        },
+        {
+          "title": "从每天白烧 11 亿 Token到省掉一半额度：拯救 Token 完全排查指南",
+          "url": "https://mp.weixin.qq.com/s/EONeTuDEzR5kc7lkHxk60Q"
+        }
+      ]
+    },
+    {
+      "id": "coding",
+      "title": "让多个Agent合作交付",
+      "subtitle": "用任务文档、交叉审查和测试管理长周期开发",
+      "key_tools": [
+        "Claude Code",
+        "Codex",
+        "ChatGPT Pro",
+        "Fable 5",
+        "Kimi",
+        "codex-review"
+      ],
+      "takeaways": [
+        "先在一个会话里讨论架构和需求，写清里程碑、预期效果、测试方案及禁止事项，再开新会话执行。",
+        "让主会话管理事项清单，把彼此独立的任务派给其他会话，完成后统一回报进展和测试结果。",
+        "尝试让Claude规划、Codex审查，或让Fable 5设计架构、Kimi执行，再由人检查关键结果。",
+        "在长任务接近上下文上限前，把进展、未决问题和下一步写进交接文件，同时生成新会话的开场提示词。"
+      ],
+      "representative_links": [
+        {
+          "title": "目前最强的编程 Agent，不是 Fable 5，而是「用Codex指挥ChatGPT Pro」",
+          "url": "https://mp.weixin.qq.com/s/xspmSmOfa8Ve47VCjmEXLw"
+        },
+        {
+          "title": "OpenAI大神教你如何榨干Codex",
+          "url": "https://mp.weixin.qq.com/s/sUdAmzf5ymUMBxWKFVxnwg"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "title": "把创作标准交给AI",
+      "subtitle": "让调研、写作、设计和审片形成可持续改进的流程",
+      "key_tools": [
+        "Manus",
+        "Claude",
+        "Gemini",
+        "Nano Banana Pro",
+        "Seede AI",
+        "Typeless"
+      ],
+      "takeaways": [
+        "用Manus调研目标市场，回到原帖核对素材，再让Claude结合账号人设拆解和起草内容，发布前由人审核。",
+        "把同一个写作任务交给多个模型，集中收集、打分和比较草稿，把最终选择及理由留给下一轮创作。",
+        "从公司LOGO提取品牌色和设计规范，让PPT、Word、Excel及流程图共享视觉标准。",
+        "修改视频时明确标注不满意的时间段和画面位置；说不清如何修改时，可以让AI给出三种方案与原版对照，再追问选中效果的专业说法。"
+      ],
+      "representative_links": [
+        {
+          "title": "Anthropic工程师的HTML用法，比那篇博客更值得看。",
+          "url": "https://mp.weixin.qq.com/s/F0WbdPYo97SDuWMuaZPQBA"
+        },
+        {
+          "title": "我用Seede AI一键生成，0元搞定课程海报，省下巨额设计费",
+          "url": "https://mp.weixin.qq.com/s/mIjwzidBcaVnqmYD_39Tew"
+        }
+      ]
+    },
+    {
+      "id": "teams",
+      "title": "让个人提效变成团队成果",
+      "subtitle": "从共用AI助手走到业务流程和经营结果的验证",
+      "key_tools": [
+        "飞书",
+        "cc-connect",
+        "Claude Code",
+        "Codex",
+        "WorkBuddy",
+        "Mac mini"
+      ],
+      "takeaways": [
+        "从周报、PPT、流程图等高频任务切入，通过飞书机器人调用已经验证过的Skills，降低同事的使用门槛。",
+        "为不同成员分开存放对话、记忆和生成文件，明确谁可以修改核心配置，提前确认企业数据的使用边界。",
+        "评价成员的AI能力时，观察他能否定义问题、补全背景、拆解任务、判断结果和改进流程，避免单凭Token消耗量排名。",
+        "先明确企业希望改善的经营结果，找到限制结果的具体环节，再用小规模实验检验AI节省的时间能否转化为业务收益。"
+      ],
+      "representative_links": [
+        {
+          "title": "不用人手一个 GPT 账号：我用飞书给40多名同事搭了一个 AI助手｜企业 AI 落地完整复盘",
+          "url": "https://my.feishu.cn/docx/TkLidNl8coVVVsxjfNyc7wEWnrd?from=from_copylink"
+        },
+        {
+          "title": "AI原生公司的团队协作，逻辑跟以前完全不一样了",
+          "url": "https://mp.weixin.qq.com/s/jFLLrhXjudb8_rrgURGfow"
+        }
+      ]
+    }
+  ],
+  "tool_radar": [
+    {
+      "name": "Claude Code",
+      "category": "Coding",
+      "heat": 86,
+      "note": "从清理电脑、处理Excel到搭建知识库和调用Codex审查代码，贯穿全年。雷达热度统一按月报核心对话中工具名称的提及周数占51周的百分比取整，忽略大小写和空格，本项为44/51周。"
+    },
+    {
+      "name": "Codex",
+      "category": "Coding",
+      "heat": 84,
+      "note": "群友用它写代码、审查Claude的方案、调度其他会话，也反复讨论自动压缩报错、重连和长任务交接。提及43/51周。"
+    },
+    {
+      "name": "Opus",
+      "category": "Model",
+      "heat": 78,
+      "note": "作为复杂任务和模型对比的常用参照，群友持续比较不同版本的推理表现、写作质量和额度消耗，年底还用同一条长任务提示词与Neon对测。提及40/51周。"
+    },
+    {
+      "name": "Gemini",
+      "category": "Model",
+      "heat": 61,
+      "note": "年初用于调研、录音转写和图片生成，年底有人专门写脚本，把文案任务转交Gemini 4处理。提及31/51周。"
+    },
+    {
+      "name": "ChatGPT",
+      "category": "Model",
+      "heat": 55,
+      "note": "有人用网页版Pro讨论方案，再由Codex读取上下文并执行；也有人让ChatGPT派活给Claude，负责审核和发现遗漏。提及28/51周。"
+    },
+    {
+      "name": "Kimi",
+      "category": "Model",
+      "heat": 53,
+      "note": "群友把Kimi放在多模型开发流程的执行环节，测试目标模式下的代码完成度，也有人偏爱用它写文章。提及27/51周。"
+    },
+    {
+      "name": "DeepSeek",
+      "category": "Model",
+      "heat": 51,
+      "note": "讨论覆盖API成本、本地部署和办公工具接入。有人用它抓住表达中的关键问题，再交给其他模型生成样本和改进Skill。提及26/51周。"
+    },
+    {
+      "name": "飞书",
+      "category": "Workflow",
+      "heat": 45,
+      "note": "从文档同步到企业机器人，群友用飞书连接本地Agent、分发共享Skills，也用它协调跨设备任务。提及23/51周。"
+    },
+    {
+      "name": "Mac mini",
+      "category": "Hardware",
+      "heat": 41,
+      "note": "年初围绕是否值得为OpenClaw单独购机展开讨论，年中出现用一台Mac mini为40多名同事提供AI办公能力的案例。提及21/51周。"
+    },
+    {
+      "name": "Hermes",
+      "category": "Agent",
+      "heat": 39,
+      "note": "群友测试了预置记忆和Skill机制，也反馈过Telegram与本地对话不同步、突然失忆等问题，并讨论它与OpenClaw的适用场景。提及20/51周。"
+    },
+    {
+      "name": "OpenClaw",
+      "category": "Agent",
+      "heat": 35,
+      "note": "群里的「小龙虾」引发部署、记忆共享、常驻运行和费用讨论。有人让它与Claude Code共用记忆文档，也有人因维护负担卸载。原名提及18/51周，未合并昵称。"
+    },
+    {
+      "name": "Manus",
+      "category": "Agent",
+      "heat": 27,
+      "note": "年初用于市场调研和素材搜集。群友复现了开会期间自动完成调研的流程，也发现需求颗粒度不足会显著影响交付满意度。提及14/51周。"
+    },
+    {
+      "name": "WorkBuddy",
+      "category": "Agent",
+      "heat": 24,
+      "note": "有人看重企业微信联动、手机指挥电脑、整理文件和写标书的便利，也有人在本地图片识别和深度任务上遇到困难。提及12/51周。"
+    },
+    {
+      "name": "Grok Bot",
+      "category": "Agent",
+      "heat": 22,
+      "note": "群友探索云端电脑与本地电脑协同，关注它在任务运行中及时响应新消息的能力，也讨论了实际额度消耗。提及11/51周。"
+    },
+    {
+      "name": "Obsidian",
+      "category": "Workflow",
+      "heat": 20,
+      "note": "群友用它搭建本地个人知识库、同步飞书文档和收集公众号文章，并讨论Agent自带记忆能否替代独立知识库。提及10/51周。"
+    },
+    {
+      "name": "Typeless",
+      "category": "Content",
+      "heat": 20,
+      "note": "用于语音输入和向AI交代任务。有人喜欢它能记住纠正过的专有名词，也有人反馈转写时混入其他场景的术语，转而测试闪电说和豆包语音。提及10/51周。"
+    }
+  ],
+  "community_awards": [
+    {
+      "award": "年度首席实验员",
+      "recipient": "夙愿学长 北京词元共振 苏鑫清",
+      "stat": "全年5792条消息，分享110条链接卡片",
+      "reason": "从年初的「经验提取器」到年底的Token节省实践，他持续公开自己的工作方法，也在实测推翻原有判断时及时回群修正建议。"
+    },
+    {
+      "award": "年度脑洞出题官",
+      "recipient": "薇冷 Violet 黄德翔",
+      "stat": "全年2037条消息，分享140张图片",
+      "reason": "把骑自行车的鹈鹕、动态SVG和糖果数学题放进同一道测试题，让群友直观看到模型在推理与视觉创作上的表现。"
+    },
+    {
+      "award": "年度双模型审查官",
+      "recipient": "无风不起浪",
+      "stat": "全年1055条消息，282条引用回复",
+      "reason": "分享了由ChatGPT安排和审核、Claude执行的策略开发流程，并坚持自己反复验证两个模型给出的结果。"
+    },
+    {
+      "award": "年度开工前最佳提问奖",
+      "recipient": "麻麻叫你吃饭",
+      "stat": "全年929条消息，697条文本消息",
+      "reason": "把Superpowers的头脑风暴与grill组合起来，在开始任务前先澄清问题，还用同一条长任务提示词比较不同模型。"
+    },
+    {
+      "award": "年度跨设备调度大师",
+      "recipient": "雾画",
+      "stat": "全年717条消息，分享117张图片",
+      "reason": "分享了Fable 5设计架构、Codex调度、Kimi执行、人工验收的跨设备流程，并把任务边界和测试记录写进交接文档。"
+    },
+    {
+      "award": "年度先拿证据再动手奖",
+      "recipient": "壮壮壮壮壮士🐯",
+      "stat": "全年633条消息，524条文本消息",
+      "reason": "分享性能优化提示词，要求AI先根据真实代码和运行数据提出有收益评估与验证方法的方案，暂缓修改代码。"
+    },
+    {
+      "award": "年度多模型编辑部主编",
+      "recipient": "何涛",
+      "stat": "全年628条消息，分享18条链接卡片",
+      "reason": "用Claude Code把同一写作任务分给6个模型，集中收稿、打分和评价，最后自己决定采用哪一版。"
+    },
+    {
+      "award": "年度企业现场观察员",
+      "recipient": "Super Su",
+      "stat": "全年581条消息，130条引用回复",
+      "reason": "把企业洽谈中客户对内部数据交付的真实顾虑带回群里，提醒大家在设计AI服务时先厘清数据权限和合作边界。"
+    }
+  ],
+  "quarters": {
+    "Q1": {
+      "title": "从Vibe Working到Agent工程深水区",
+      "summary": "2026年第一季度，社群消息量从1月的1917条一路攀升至3月的3600条，完成了从“提示词与Chatbot”向“本地文件+Agent实战”的代际跃迁。1月以Manus调研、魔改Cherry Studio与Vibe Working本地工作流启蒙；2月在OpenClaw（小龙虾）狂潮中确立了跨Agent本地记忆架构与“猛烧Token”的算力观；3月则走向理性祛魅与工程深水区，大家回归Claude Code与Codex双主力，深度排雷中转API掺假、沉淀Skill工程化方法论，并倒逼社群建立“先问AI、带上下文提问”的高信噪比规范。"
+    },
+    "Q2": {
+      "title": "从Harness范式革命到多模型实战与产品破壳",
+      "summary": "2026年Q2，社群的焦点从“提示词微操”全面跃迁至Harness工程、上下文“聪明区”管理与跨会话Handoff治理。随着Claude Opus 4.7/4.8、Fable 5、GPT-5.5、DeepSeek-V4及GLM-5.2轮番登场且Claude封号风控持续升级，成员们逐步形成“模型可替换、工作流与Skill资产才是壁垒”的务实共识，并在6月迎来闭门方法论直播、飞书+cc-connect企业大脑实战以及自研Agent产品Her的正式内测。"
+    },
+    "Q3": {
+      "title": "模型混战、Harness祛魅与双王重塑",
+      "summary": "2026年第三季度，社群经历了从单模型工具使用向多Agent工程协同的剧烈跃迁：7月在Fable 5与GPT-5.6 Sol混战及Claude封号潮中摸索出多模型分工与防封体系；8月转向Harness工程祛魅、国产模型突围与企业AI真落地的ROI拷问；9月随着GPT-6 Astra与Claude Opus 5.5双王登场，社群发起AGENTS.md归零重构潮并见证代码造片革命，同时将终极思考拉回到人类领域深度与OPC商业心态。"
+    },
+    "Q4": {
+      "title": "松绑许愿、上下文资产与总控时代",
+      "summary": "2026年第四季度，社群从与Anthropic高强度封号/KYC博弈以及解开旧时代Prompt束缚，全面跃迁至“Context No Control（给足上下文、少管步骤）”与“多Agent总控协同”的深水区。三个月间，群友在Opus 5.5、Fable 5.2、Gemini 4与GPT-6.3 Astra的剧烈轮动中密集实测，借助agent-visual、save-my-tokens、LCU、OpenMausBot、Orca及Skydive等工具重塑人机交互，并在11月、12月两场超百人闭门直播后，完成从单点工具玩家向内容工厂、个人记忆与自动化复利系统的年度收官与2027年续费升级。"
+    }
+  },
+  "months": {
+    "2026-01": {
+      "headline": "从对话框到工作台：本地文件与Skill启蒙",
+      "summary": "开年第一个月（1917条消息），社群围绕Manus实战调研、魔改多模型Cherry Studio与Claude Code/Antigravity桌面工作台展开高频碰撞，正式提出2026年“Vibe Working”本地文件协作范式。在方法论层面，群内系统拆解了提示词四象限、上下文与记忆的底层机制，并开始拥抱Agent Skills生态与B端交付的现实复盘。",
+      "keywords": [
+        "Manus调研",
+        "Claude Code",
+        "Vibe Working",
+        "上下文工程",
+        "Agent Skills",
+        "魔改Cherry Studio",
+        "Antigravity",
+        "B端AI交付"
+      ],
+      "hot_topics": [
+        {
+          "title": "Manus实战调研与多Agent信息损耗之辩",
+          "category": "AI工具与Agent",
+          "detail": "何锦成分享用“Claude写元提示词+Manus Wide Research并发调研+拆解小红书原贴”的8步工作流，实测日更小红书小爆、调研效率碾压传统运营；林也用Manus跑通了文献可查的学术调研。夙愿学长与siuser小伟进一步探讨多Agent协同的隐形成本，指出多智能体间沟通存在上下文信息损耗，现阶段应摸着Manus和Claude过河，如无必要不开子智能体。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "何锦成",
+            "siuser小伟",
+            "云帆Morgan",
+            "林"
+          ]
+        },
+        {
+          "title": "魔改Cherry Studio与对话资产萃取实践",
+          "category": "编程与工程",
+          "detail": "夙愿学长基于Cherry Studio 1.5.11开源代码，用Claude Code二次开发出“母模型调度+多子模型融合回答”的魔改版，并配套公开“经验提取器”提示词，从AI对话中提炼可迁移的“原则”而非“招式”。觉醒、云帆Morgan与李晓雄参与跨平台实测，形成共识：将多模型对话记录沉淀在本地可防止官网封号导致宝贵语料资产清零。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "觉醒",
+            "云帆Morgan",
+            "李晓雄",
+            "林"
+          ]
+        },
+        {
+          "title": "Vibe Working范式与本地文件+Skills生态起步",
+          "category": "AI工具与Agent",
+          "detail": "夙愿学长预判2026年将从Vibe Coding迈向Vibe Working，核心在于将文件存在本地（如Obsidian库）以方便Claude Code、Antigravity、Cowork等不同Agent接力；X-MAC顺势开源了用CC打造的feishu-to-obsidian双端同步工具。群内同时热议Skills生态，涌现出封装李继刚提示词的「剑阁」Skill、Khazix-Skills自我进化管理器以及SkillsMP技能市场。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "X-MAC",
+            "觉醒",
+            "小七姐",
+            "何锦成"
+          ]
+        },
+        {
+          "title": "提示词四象限与上下文、记忆底层原理拆解",
+          "category": "方法论与认知",
+          "detail": "夙愿学长借乔哈里视窗拆解提示词的四大本质——激活、注入、规范与编排，强调不懂AI工作原理必然卡在能力平台期。围绕Claude Code上下文“新建优于压缩”的实操心得，夙愿学长、李晓雄与卡飞猫深入辨析了Context（内存/在场视野）与Memory（硬盘/离场阅历）的边界，并剖析了claude-mem等记忆插件的运行机制。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "李晓雄",
+            "卡飞猫",
+            "林"
+          ]
+        },
+        {
+          "title": "B端AI项目交付复盘与语音输入、PPT提效组合",
+          "category": "商业与增长",
+          "detail": "夙愿学长复盘6人团队做6-7位数B端AI项目的真实风险：前期调研和Demo耗时4个月、甲方推进碎片化且合同含中途退出条款，警示“单做B端很危险”，并与何锦成、lark探讨前置费与小B并发模式。在个人提效侧，群友实测了闪电说（接硅基流动免费MiniMax+纠错提示词）、Typeless语音输入，以及NotebookLM+Lovart制作百页商用PPT与AI录音硬件的落地体验。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "何锦成",
+            "MQ",
+            "X-MAC",
+            "Peter"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "AI 原生组织的协作会是怎么样的？我认为是：每个人都在为 AI 提供优质的上下文，让 AI 变得更强，AI 与 AI 之间通过共享文件完成接力。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-01-17",
+          "context": "探讨飞书与Obsidian本地同步及AI原生团队协作"
+        },
+        {
+          "quote": "不要花时间想着怎么省 AI 费用，要花时间去想 AI 如何给我创造更大的价值。在折腾的过程中浪费了大量的时间精力，这个是 100 个 500 块也买不回来的。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-01-16",
+          "context": "群友讨论Antigravity薅羊毛与API付费成本取舍"
+        },
+        {
+          "quote": "上下文 (Context) = 计算机的内存 (RAM)，记忆 (Memory) = 计算机的硬盘 (Hard Drive)。上下文是“视野”，记忆是“阅历”。",
+          "speaker": "李晓雄",
+          "date": "2026-01-11",
+          "context": "辨析大模型上下文窗口与外部持久化记忆区别"
+        },
+        {
+          "quote": "「纯执行」的活，在 AI 辅助下大家都能干得越来越快，而那些需要「判断」的活，就得多花功夫去干。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-01-30",
+          "context": "复盘Agent落地后标准执行与发散决策任务的差异"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "feishu-to-obsidian：飞书与Obsidian本地双端同步工具",
+          "url": "https://github.com/xmac888/feishu-to-obsidian",
+          "why": "群友用Claude Code开发的飞书与本地Markdown双端同步开源项目，直接支撑Vibe Working本地文件流。",
+          "sender": "X-MAC"
+        },
+        {
+          "title": "awesome-agent-skills：高质量Agent Skills学习资料与市场聚合",
+          "url": "https://github.com/libukai/awesome-agent-skills?tab=readme-ov-file",
+          "why": "系统整理Agent Skills官方规范、入门资料与主流技能市场，是快速建立Skill体系的高质量索引。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "SkillsMP：支持AI语义检索的Agent Skill市场",
+          "url": "https://skillsmp.com/",
+          "why": "输入具体业务需求即可由AI匹配最合适的现成Skill，帮助践行“干活之前，先找Skill”的提效原则。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "写给普通人的上下文工程完全指南：让每一次 AI 对话都能复利",
+          "url": "https://mp.weixin.qq.com/s/c0OB9zjuiKZ0y3dDmYjhZw",
+          "why": "系统拆解上下文工程的底层原理与实操框架，帮助非技术用户把单次对话沉淀为长期复利资产。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        }
+      ]
+    },
+    "2026-02": {
+      "headline": "养虾狂潮与算力觉醒：跨Agent记忆系统成型",
+      "summary": "2月恰逢春节与OpenClaw（小龙虾）、Claude 4.6及GLM-5密集发布，群消息跃升至2787条。社群在亲手折腾云端养虾后迅速回归理性，厘清了Claude Code与OpenClaw的分工边界，跑通了基于本地文档与坚果云的跨Agent共享记忆系统，并完成了“把Token预算当AI员工薪资”的算力观念升级。",
+      "keywords": [
+        "OpenClaw小龙虾",
+        "Claude 4.6",
+        "memory-work记忆系统",
+        "Token算力观",
+        "Kiro逆向API",
+        "GLM-5与Kimi K2.5",
+        "GetSeed录音卡",
+        "Claude Max"
+      ],
+      "hot_topics": [
+        {
+          "title": "OpenClaw「小龙虾」部署热潮与CC定位厘清",
+          "category": "AI工具与Agent",
+          "detail": "夙愿学长实测半个月烧500美金，沉淀出OpenClaw的搜索、浏览器、文件同步与人格配置清单，群内掀起海外VPS（火山引擎、RackNerd等）与闲置Mac mini部署排错潮。随后大圣、夙愿学长与正义的毛大脑袋共同定调：Claude Code是透明可控的“专家/开发工具”，OpenClaw是适合重复SOP与远程调度的“部门经理”，明确“先把CC用熟再碰龙虾”，并在月底单设小龙虾分群保障主群信噪比。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "大圣",
+            "李晓雄",
+            "正义的毛大脑袋🤖",
+            "领航·Mark-王锋²⁰²⁶ 🌻"
+          ]
+        },
+        {
+          "title": "跨Agent本地记忆系统与「每周工作法」落地",
+          "category": "编程与工程",
+          "detail": "夙愿学长结合小七姐开源的memory-work与OpenClaw的USER/SOUL/AGENT/MEMORY文档体系，利用云端虚拟桌面+坚果云同步，让本地Claude Code/Cowork与云端小龙虾读写同一份按需加载的记忆文档。配合“每周工作法”任务看板，既彻底消除了账号被封导致记忆清零的焦虑，也实现了多端Agent通过文档互相接力。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "小七姐",
+            "小蔡(Viper)",
+            "李晓雄",
+            "ζ荷逸こ"
+          ]
+        },
+        {
+          "title": "Token算力观念重塑：从省钱折腾到官方Max提效",
+          "category": "商业与增长",
+          "detail": "Claude 4.6 Opus/Sonnet与GPT-5.3 Codex引发算力消耗暴涨，群内从Kiro逆向渠道（PackyAPI配150k上下文）的中转踩坑，转向全面重估算力ROI。夙愿学长提议每月拿出工资5%投入AI订阅与算力；何锦成受此启发升级200美金官方Claude Max x20后，工作效率翻三倍、一天跑通卡了一周的AI分身与PPT直播工作流，印证了“用高配算力买确定性心流”的价值。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "何锦成",
+            "二宝·老板AI社群·瘦60斤",
+            "正义的毛大脑袋🤖",
+            "大圣"
+          ]
+        },
+        {
+          "title": "国产模型突围实测与「洗车题」引发的模型思辨",
+          "category": "模型与行业",
+          "detail": "Kimi K2.5、智谱GLM-5、美团LongCat DeepResearch与CatPaw IDE密集亮相，群友实测Kimi K2.5可平替Claude 4.5 Sonnet、GLM-5在OpenCode和Trae中Agent表现突出但受制于高并发限流。围绕全网热议的“洗车题”翻车事件，薇冷 Violet、何锦成与觉醒展开深度排查，发现过长系统提示词污染上下文与口语化提问才是失误主因，并沉淀出“默认国外御三家、中文/降本选国产”的务实选型准则。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "何锦成",
+            "MR.ZY",
+            "涛²⁰²²"
+          ]
+        },
+        {
+          "title": "AI录音硬件「上下文捕获器」与语音输入平替",
+          "category": "硬件与效率",
+          "detail": "GetSeed录音卡、Plaud、飞书豆与讯飞听见引发群内硬件横向实测，夙愿学长、X-MAC与YY共同探索出“随身录音→无限转写→同步Obsidian二次萃取”的个人上下文捕获闭环。针对年费超千元且识别退化的Typeless，夙愿学长摸索出“闪电说+豆包语音+豆包2.0 Lite+定制纠错提示词”的高性价比方案，并在面对“AI奇点焦虑”时确立了保现金流、认清现实与猛烧Token的应对心态。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "YY",
+            "X-MAC",
+            "Peter",
+            "薇冷 Violet 黄德翔"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "我们天天说 AI 员工，你家的员工每个月只拿 50 块钱工资吗？",
+          "speaker": "大圣",
+          "date": "2026-02-08",
+          "context": "反驳AI订阅太贵的软件旧思维，重塑AI员工成本观"
+        },
+        {
+          "quote": "明白目前在发生的事情，超过 95% 的人；行动起来尽量多地消耗 token，超过 99% 的人。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-02-19",
+          "context": "回应全网“AI奇点已至”引发的焦虑讨论"
+        },
+        {
+          "quote": "Claude Code如果没有沙盒限制，再配上gateway的能力，就是小龙虾。",
+          "speaker": "大圣",
+          "date": "2026-02-23",
+          "context": "一针见血剖析OpenClaw与Claude Code的底层关系"
+        },
+        {
+          "quote": "让AI 做事情的时候，最好让它联网搜索看最新的方法、最新的教程，避免用24年的知识来操作 26 年的软件。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-02-26",
+          "context": "提醒排查OpenClaw配置报错时需主动联网查最新文档"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "memory-work：基于本地Markdown的跨Agent持久化记忆系统",
+          "url": "https://github.com/yiliqi78/memory-work",
+          "why": "小七姐开源的超级Agent本地记忆框架，经夙愿学长结合坚果云改造后成为打通CC、Cowork与小龙虾记忆的核心底座。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "OpenClaw 官方中文案例展示库（Showcase）",
+          "url": "https://docs.openclaw.ai/zh-CN/start/showcase",
+          "why": "系统收录OpenClaw各类真实自动化案例，帮助玩家跳出纯安装折腾、找到真正产生生产力的场景。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "NanoBanana-PPT-Skills：高质量AI生成PPT开源技能",
+          "url": "https://github.com/op7418/NanoBanana-PPT-Skills",
+          "why": "何锦成在Claude Max环境下实测一小时高效产出高颜值直播PPT的实战Skill，交付质感突出。",
+          "sender": "何锦成"
+        },
+        {
+          "title": "TOKENICODE：支持第三方API的Claude Code桌面壳",
+          "url": "https://github.com/yiliqi78/TOKENICODE",
+          "why": "小七姐开源的桌面端工具，提供类Cowork的友好操作界面，同时支持接入中转API或合规订阅以规避封号风险。",
+          "sender": "假和尚"
+        }
+      ]
+    },
+    "2026-03": {
+      "headline": "龙虾祛魅与工程深水区：中转打假与Skill进化",
+      "summary": "3月群消息飙升至3600条，社群全面进入Agent实战祛魅与工程深水区：一方面用Claude Code接IM通道替代不稳定的OpenClaw，并借助学术审计与实测揭穿中转API掺假乱象；另一方面在Anthropic封号潮中跑通GPT-5.4/Codex双主力，沉淀出“AI助教”企业培训、Skill测试迭代与社群结构化提问规范。",
+      "keywords": [
+        "中转站掺假审计",
+        "CC接IM替代龙虾",
+        "Opus 4.6百万上下文",
+        "GPT-5.4与Codex",
+        "AI Native企业培训",
+        "Skill工程与Harness",
+        "社群提问规范",
+        "TOKENICODE"
+      ],
+      "hot_topics": [
+        {
+          "title": "OpenClaw祛魅：用Claude Code+IM通道平替小龙虾",
+          "category": "AI工具与Agent",
+          "detail": "夙愿学长实测派OpenClaw整理聊天记录两小时卡死且上下文压缩后丢失任务状态，同等任务Claude Code仅用十几分钟搞定，小七姐直言小龙虾智能不及CC的30%。群内迅速转向“CC内核+聊天外壳”路线，实测claude-code-telegram、claude-code-feishu、cc-connect与TOKENICODE，同时曝光腾讯系skillhub插件每句强插提示词浪费Token的流氓行径。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "小七姐",
+            "曲直",
+            "无风不起浪",
+            "薇冷 Violet 黄德翔"
+          ]
+        },
+        {
+          "title": "中转API掺假大曝光、Claude封号潮与Codex上位",
+          "category": "模型与行业",
+          "detail": "李晓雄分享审计“影子API”的论文（arXiv:2603.01919），夙愿学长结合relaypulse.top实测直言低价中转站普遍掺假降智、长上下文即变蠢。面对Anthropic严厉封号潮与Opus 4.6百万上下文上线（需排查项目旧配置覆盖并开启max effort，实操建议控制在30万-50万以内），薇冷 Violet、何锦成与鸭脖实测GPT-5.4+Codex App在操控浏览器采集小红书/知识星球及批量文件处理上速度惊人，成为重要主力。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "李晓雄",
+            "何锦成",
+            "鸭脖"
+          ]
+        },
+        {
+          "title": "AI Native企业培训复盘与夙愿转型自研Agent产品",
+          "category": "商业与增长",
+          "detail": "夙愿学长复盘为文科零基础内容公司开展两天Agent培训的实战经验：首创“AI助教”带练机制、破除“知识的诅咒”、备双API线路并前置Token烧钱提醒，直言“不教到Agent级别的AI培训已经落后”。同时宣布团队从纯B端咨询转向全力自研Agent产品，并指出企业落地已从“建RAG知识库”升级为“对齐组织上下文”，载体是提示词、Skill还是工作流并不重要。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "X-MAC",
+            "梅生",
+            "sky陈天",
+            "曲直"
+          ]
+        },
+        {
+          "title": "Skill工程化进阶：从「Skill即作品」到自动迭代",
+          "category": "编程与工程",
+          "detail": "夙愿学长系统提炼Skill打磨心法：测试时刻意避开最聪明的Opus模型以暴露流程缺陷、导出工具调用日志让AI反推修复，并与薇冷 Violet探讨结合“真实用例执行→规则校验→失败沉淀”的Harness工程范式，提出“Skill即作品”。月底Anthropic史诗级更新skill-creator支持触发词与效果自动迭代；群友还共享了飞书CLI、MiniMax Office Skills、CLI-Anything及get-notes-sync等实用开源工具。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "曲直",
+            "X-MAC",
+            "鸭脖"
+          ]
+        },
+        {
+          "title": "社群高信噪比治理：立规「先问AI，带上下文提问」",
+          "category": "方法论与认知",
+          "detail": "针对群聊破3600条后纯伸手党提问冲淡讨论质量的问题，夙愿学长正式立规：发问前须交代已问AI的过程、现状、尝试方法与目标四要素，两次违规将号召全群不予回复，强调结构化提问训练直接决定驾驭AI的上限。群内同时围绕Get录音卡职场合规、HTML转PPT（frontend-slides）及公众号/网页转Markdown（down.mptext.top、markdown-proxy）沉淀了大量一线技巧。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "林",
+            "曲直",
+            "觉醒",
+            "何锦成"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "现在做 AI 培训，如果还没教到 Agent 这个级别，就是落后的。让学员养成遇到问题先问 AI 这个习惯，比学会任何具体操作都值钱。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-03-09",
+          "context": "复盘零技术基础内容公司AI Agent企业培训"
+        },
+        {
+          "quote": "在我的体感里，小龙虾的性能和智能不到cc的 30%。",
+          "speaker": "小七姐",
+          "date": "2026-03-04",
+          "context": "对比OpenClaw与Claude Code真实执行稳定性"
+        },
+        {
+          "quote": "在跑的过程中，不要用最聪明的模型去跑（比如不要用 Opus 4.6 模型），因为可能这个 skill 写的不是特别好，但由于 Opus 智商太高了，你测也测不出来到底有没有出问题。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-03-25",
+          "context": "分享Skill开发测试与迭代优化的工程心法"
+        },
+        {
+          "quote": "我说实话，如果你不逼自己训练成这样的表达，那你用 AI 的能力就会卡在一个层级上面，提升不上去。因为你连自己的需求都表达不清楚，AI 怎么能接得住呢？",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-03-17",
+          "context": "发布社群带上下文结构化提问新规时的核心告诫"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "Anthropic 官方新版 skill-creator（支持触发词与效果自动迭代）",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+          "why": "Anthropic官方史诗级更新的元技能生成器，可自动体检本地Skill并实现触发词与输出质量的多轮迭代优化。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "cc-connect：将Claude Code接入IM的开源桥接工具",
+          "url": "https://github.com/chenhg5/cc-connect",
+          "why": "将更稳定强大的Claude Code直接接入IM实现远程24小时驱动，成为替代OpenClaw的高可靠架构方案。",
+          "sender": "曲直"
+        },
+        {
+          "title": "第三方「影子API」模型替换首次系统审计论文（arXiv:2603.01919）",
+          "url": "https://arxiv.org/abs/2603.01919",
+          "why": "学术界首次系统审计第三方中转站暗中替换底层模型的灰色产业，印证群内对低价API掺假降智的实测警示。",
+          "sender": "李晓雄"
+        },
+        {
+          "title": "markdown-proxy：支持登录态网页转干净Markdown工具",
+          "url": "https://github.com/joeseesun/markdown-proxy",
+          "why": "可将微信公众号、X/Twitter等需登录页面一键转为干净Markdown，打通Agent高质量外部内容读取链路。",
+          "sender": "曲直"
+        }
+      ]
+    },
+    "2026-04": {
+      "headline": "告别微操：Harness工程与多模型大迁徙",
+      "summary": "4月共产生1656条消息，群内掀起以“造环境代替写步骤”为核心的Harness工程方法论讨论，并落地为codex-review、break-ai-slop、/grill-me等高频Skill资产。与此同时，Claude Code API计费Bug与强风控封号潮迫使大量成员探索家宽IP、版本降级与向Codex（GPT-5.5）迁移，而企业内部AI落地的组织变革实操也在月末引发高密度共鸣。",
+      "keywords": [
+        "Harness工程",
+        "Claude Code",
+        "Codex",
+        "GPT-5.5",
+        "Opus 4.7",
+        "DeepSeek-V4",
+        "Trellis",
+        "企业AI落地"
+      ],
+      "hot_topics": [
+        {
+          "title": "Harness工程与“造环境”范式转型",
+          "category": "方法论与认知",
+          "detail": "夙愿学长提出2026年使用Agent不应再像23/24年那样拆步骤微操，而要给定目标与工具、用Harness工程搭好自我审查环境。ironiu梳理Anthropic、OpenAI与Cursor报告总结出规划者/开发者/监视者权责分离、文件是一等公民及hooks流程保障，黄贺成与觉醒则结合严肃研究、OpenSpec和Trellis印证了环境控制力的威力。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "ironiu",
+            "黄贺成",
+            "觉醒"
+          ]
+        },
+        {
+          "title": "Claude Code计费Bug、强风控封号潮与Codex换防",
+          "category": "AI工具与Agent",
+          "detail": "月初Claude Code 2.1.8x被曝缓存Bug导致API消耗暴涨5-10倍，群友集体降级或升级至2.1.92并关闭automemory；随后强实名验证与CLI高频封号频发，大家交流了家宽IP配置、新号前一周不登CLI、海外VPS+住宅IP+Tailscale等避坑方案。面对封号与苹果礼品卡不退费风险，薇冷 Violet 黄德翔、李晓雄等转向Codex App（GPT-5.4 Fast/5.2/5.5）并探讨CLIProxyAPI反代与号池方案。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "YY",
+            "李晓雄",
+            "Super Su"
+          ]
+        },
+        {
+          "title": "规划先行与高密度Skill开源沉淀",
+          "category": "编程与工程",
+          "detail": "夙愿学长总结AI编程提效铁律“3h规划+半小时执行远胜半小时执行+N小时修bug”，先后开源GPT-5.4+5.2混合双打的codex-review以及调用行家默会知识、具象化新手与深层失败的break-ai-slop技能。杜立林与夙愿深入探讨Matt Pocock爆火的/grill-me追问式规划Skill，觉醒推荐planning-with-files解决长上下文注意力稀释。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "杜立林",
+            "薇冷 Violet 黄德翔",
+            "觉醒"
+          ]
+        },
+        {
+          "title": "Opus 4.7、GPT-5.5与DeepSeek-V4多模型实战混战",
+          "category": "模型与行业",
+          "detail": "4月中下旬新模型扎堆发布：Claude Opus 4.7因语气啰嗦与周限额消耗过快遭吐槽；GPT-5.5被林与麻麻叫你吃饭评价“更说人话、一次修好火山Coding Plan二十轮未解的Bug”，但受限于Codex 258K上下文与fast模式2.5倍耗额。国产阵营中，DeepSeek-V4百万上下文预览版、GLM-5.1、Kimi K2.6及小米MiMo百万亿Token免费申请也引发密集测评。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "麻麻叫你吃饭",
+            "林",
+            "假和尚"
+          ]
+        },
+        {
+          "title": "传统行业To B落地与企业内部AI转型复盘",
+          "category": "商业与增长",
+          "detail": "曲直分享《斯坦福企业AI实战手册》与两年内部落地经验，指出传统企业To B是被自媒体浪潮忽略的价值洼地，并在公司用企业版飞书机器人桥接本地Claude Code内置品牌规范Skill，一键生成PPT、网页与周报。X-MAC分享靠线下分享展示CC+Obsidian知识库与校区诊断Skill在10天拿下企业中台单，梅生、泽泽|李泽楠与MR.ZY则剖析了B端数据安全、圈子拓客与动组织利益的现实挑战。",
+          "speakers": [
+            "曲直",
+            "X-MAC",
+            "梅生",
+            "泽泽|李泽楠",
+            "MR.ZY"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "你想让一个人不闯红灯，有两种做法：一种是每次他过马路你在旁边喊“别闯”，另一种是装红绿灯、画斑马线、放摄像头。前者是23、24年我们用AI的用法，后者是26年的用法，造好环境，AI在环境里自己守规矩。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-04-02",
+          "context": "比喻从提示词微操转向Harness工程的范式升级"
+        },
+        {
+          "quote": "什么时候 Claude status 能 90 天全绿再来谈 AGI。",
+          "speaker": "薇冷 Violet 黄德翔",
+          "date": "2026-04-15",
+          "context": "调侃Claude服务频繁波动与Mythos营销造势"
+        },
+        {
+          "quote": "从整体时间来算，3h规划+半小时执行 >> 半小时执行+N小时修bug。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-04-21",
+          "context": "强调AI编程开工前深度对齐需求与方案的杠杆效应"
+        },
+        {
+          "quote": "企业 AI 落地，其本质是组织变革。员工对于 AI 的这种阻力，可能超乎你的想象。",
+          "speaker": "曲直",
+          "date": "2026-04-29",
+          "context": "复盘全职深耕传统企业内部AI战略落地的核心壁垒"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "Trellis 多 Agent 协同开源框架",
+          "url": "https://github.com/mindfold-ai/Trellis",
+          "why": "夙愿在对比多个Coding Agent框架后最推崇的开源抄作业方案，适合构建规范化的多Agent协作与经验沉淀体系。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "suyuan-skill：codex-review 跨模型审查技能",
+          "url": "https://github.com/suyuan2022/suyuan-skill/tree/main/codex-review",
+          "why": "吸收OpenAI Codex最佳实践并融合GPT-5.4与GPT-5.2混合双打，既可审代码也能审查非编程业务方案。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "suyuan-skill：break-ai-slop 去AI味高质输出技能",
+          "url": "https://github.com/suyuan2022/suyuan-skill/blob/main/break-ai-slop/SKILL.md",
+          "why": "通过引导模型调用真实行家默会知识并提前具象化新手与深层错误，大幅提升一次输出命中率。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "Matt Pocock /grill-me 追问式需求澄清 Skill",
+          "url": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md",
+          "why": "通过逐分支选择题式无情追问帮用户和Agent理清设计树与依赖关系，极大减少方案盲区。",
+          "sender": "杜立林"
+        }
+      ]
+    },
+    "2026-05": {
+      "headline": "Codex上位、CC回退与AI原生组织现形",
+      "summary": "5月共1172条消息，GPT-5.5加持下的Codex配合GoalBuddy脚手架与set goal循环全面成为编程与长任务主力，而Claude Code在Opus 4.7/4.8口碑争议下引发“回退2.1.68版本”自救潮。同时，社群深度反思了Subagent损耗与跨模型Review机制，热议HTML替代Markdown的新交付范式，并首次窥见小七姐与夙愿团队“无固定岗位、全员All in Her”的AI原生组织实验。",
+      "keywords": [
+        "Codex",
+        "GoalBuddy",
+        "Agent Teams",
+        "Claude Code 2.1.68",
+        "Opus 4.8",
+        "HTML交付",
+        "Obsidian",
+        "AI原生组织"
+      ],
+      "hot_topics": [
+        {
+          "title": "Codex上位主力与GoalBuddy无人值守循环",
+          "category": "AI工具与Agent",
+          "detail": "夙愿分享“ChatGPT Pro聊想法→Codex browser use取上下文实施→Pro review”闭环，并推荐goalbuddy.dev（把最终验收设为第999步防止模型偷懒）与提示词加set goal跑长任务。麻麻叫你吃饭实测用Performance Goal跑两个半小时成功找回丢失的Codex对话记录，但假和尚与薇冷也指出Codex 258K上下文偏短且remote compact频频报错。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "麻麻叫你吃饭",
+            "薇冷 Violet 黄德翔",
+            "假和尚",
+            "林"
+          ]
+        },
+        {
+          "title": "Subagent损耗反思、Agent Teams与跨模型Review",
+          "category": "编程与工程",
+          "detail": "针对复杂To B任务需开多少subagent的疑问，夙愿明确建议“能不用就不用”，避免消息传递损耗与Token暴涨；ironiu开源light_harness提出“开发用subagent、方案与审查用agent teams多轮讨论”，梅生建议按业务岗位角色拆分并复用Skills。何涛则用CC把写作任务分发6个模型打分优选并让CC吸收Hermes能力，夙愿强调跨厂商模型互审最能破除单一模型盲区。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "ironiu",
+            "梅生",
+            "何涛",
+            "tanneya"
+          ]
+        },
+        {
+          "title": "Opus 4.7/4.8争议、CC回退2.1.68与“顶级模型闭源”预言",
+          "category": "模型与行业",
+          "detail": "Reddit热帖痛批Opus 4.7退步，曲直首日切回4.6，夙愿实测将Claude Code回退至引入缓存Bug前的2.1.68版本并配合high+ultrathink恢复机灵；月底Opus 4.8发布后陷入知乎“疑似蒸馏国产开源模型”争议，林吐槽其爱造拗口新词，夙愿两日连封3号。此外，ζ荷逸こ抛出Mythos等最强模型将不再公开、转向寡头分成与中转站被收编的四大预言，引发幽白与肖光睿对蒸馏与合规的讨论。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "曲直",
+            "假和尚",
+            "ζ荷逸こ",
+            "林"
+          ]
+        },
+        {
+          "title": "HTML新交付范式、微信-Obsidian管道与硬件远程提效",
+          "category": "硬件与效率",
+          "detail": "Anthropic工程师Thariq全面改用HTML交付plan与报告引爆讨论，X-MAC精辟总结“Markdown是新时代的Word，HTML是新时代的PPT”；曲直展示首个AI Builder作品，丢入公司LOGO即可按品牌规范一键生成全套专业文档。工具链上，索尔Saul与X-MAC打通“笔记同步助手→Obsidian→本地Agent”链路，麻麻叫你吃饭与照烧鳗鱼用MinerU和PaddleOCR攻克500M+扫描PDF，夙愿则力荐RackNerd低价服务器与免费网易UU远程替代臃肿的ToDesk。",
+          "speakers": [
+            "X-MAC",
+            "索尔Saul",
+            "曲直",
+            "麻麻叫你吃饭",
+            "夙愿学长 北京词元共振 苏鑫清"
+          ]
+        },
+        {
+          "title": "本地OpenClaw退烧、传统行业落地门槛与Her组织揭秘",
+          "category": "商业与增长",
+          "detail": "Peter因升级断连彻底卸载MacBook上的OpenClaw并转投Qclaw、Workbuddy等成品客户端，夙愿调侃“龙虾凉了”；商业落地上，曲直与封伟-数智化增长1达成共识——传统行业机会大但需筛选已有信息化基础的客户，避免前期陷入整理规范的脏活累活。下旬夙愿转发老板小七姐访谈，揭秘团队砍掉KPI/OKR与岗位边界、三分之一薪水归Her的AI原生组织实验，预告自研Agent框架即将上线。",
+          "speakers": [
+            "Peter",
+            "曲直",
+            "封伟-数智化增长1",
+            "夙愿学长 北京词元共振 苏鑫清",
+            "李晓雄"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "我觉得不同家的模型，做事方式、思维方式不一样，用不同的模型 review，往往能看到一个模型看不到的盲点。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-05-08",
+          "context": "阐述Claude做规划配Codex做审查的跨模型互补价值"
+        },
+        {
+          "quote": "你对当前实现100%有信心吗？如果没有，请找出所有可能的漏洞，提出合适的修复方案，然后不断重复这个循环，直到你对新实现在事实上达到100%自信为止。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-05-08",
+          "context": "分享激发Codex 5.5持续自查漏洞的循环约束指令"
+        },
+        {
+          "quote": "Markdown 是新时代的 Word，HTML 是新时代的 PPT。",
+          "speaker": "X-MAC",
+          "date": "2026-05-12",
+          "context": "点评Anthropic工程师用HTML取代Markdown交付文档"
+        },
+        {
+          "quote": "其实，我讲的不是怎么更快更好地让 AI 写代码，而是如何更好地跟 agent 协作，底层逻辑都是通的。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-05-27",
+          "context": "回应文案与非技术群友对AI编程分享适用性的疑问"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "GoalBuddy：Codex/CC 跑 Goal 模式的开源脚手架",
+          "url": "https://goalbuddy.dev/#workflow",
+          "why": "自动拆解目标、更新任务看板并将最终验收设为第999步以防模型偷懒，显著增强长时间无人值守执行稳定性。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "light_harness：轻量级多 Agent 协作与审查框架",
+          "url": "https://github.com/chaofanliu928-byte/light_harness",
+          "why": "群友ironiu开源的工程脚手架，清晰落地了“开发任务用subagent、方案审查用agent teams多轮讨论”的模式。",
+          "sender": "ironiu"
+        },
+        {
+          "title": "Anthropic工程师的HTML工作流深度解析",
+          "url": "https://mp.weixin.qq.com/s/F0WbdPYo97SDuWMuaZPQBA",
+          "why": "系统拆解Claude Code工程师Thariq将plan、spec与研究报告全面切换为HTML的高可读性交付技巧。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "35个推动业务增长的深度思考提示词合集",
+          "url": "https://my.feishu.cn/docx/La0Jd8ErnoEbRexkH4kcYq5hnrP",
+          "why": "覆盖商业策略、内容创作、效率提升与调研分析的高实用提示词文档，可直接复用于业务决策场景。",
+          "sender": "曲直"
+        }
+      ]
+    },
+    "2026-06": {
+      "headline": "聪明区方法论、GLM-5.2逆袭与Her内测",
+      "summary": "6月共1634条消息，迎来整个Q2的实战高潮：夙愿举办AI闭门直播并开源ai-dev-pipeline，把“聪明区间”、Handoff零歧义交接与跨Agent Skills软链治理沉淀为可复制体系；模型侧，Claude Fable 5昙花一现又回归、Opus 4.8争议不断，开源GLM-5.2凭借500K长上下文稳定调用赢得“国产之光”口碑；产品与商业侧，团队自研Agent“Her”发放内测码，曲直则公开了“飞书+cc-connect+Mac mini”企业大脑完整架构。",
+      "keywords": [
+        "聪明区间",
+        "ai-dev-pipeline",
+        "Fable 5",
+        "GLM-5.2",
+        "Her内测",
+        "cc-connect",
+        "Skills治理",
+        "WorkBuddy"
+      ],
+      "hot_topics": [
+        {
+          "title": "夙愿闭门直播与ai-dev-pipeline：聪明区与Handoff交接",
+          "category": "方法论与认知",
+          "detail": "6月6日夙愿举行闭门分享并开源ai-dev-pipeline，系统讲透如何让Agent维持在上下文“聪明区间”、通过零歧义穷举式Handoff文档跨越会话边界、坚持最小必要干预以及用/grill-me和行家默会知识前置排雷。封伟实测/to-prd大幅降低代码出错率，夙愿与薇冷、徐嘉伟还探讨摒弃过度TDD与冗重subagent，转向“定好核心架构与PRD后由Goal Loop无人值守推进”。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "曲直",
+            "薇冷 Violet 黄德翔",
+            "徐嘉伟",
+            "封伟-数智化增长1"
+          ]
+        },
+        {
+          "title": "跨Agent的Skills软链治理与爆款开源Skill方法论",
+          "category": "编程与工程",
+          "detail": "面对CC、Codex、Hermes多端共存的Skills碎片化难题，薇冷与夙愿推荐统一归档至.agents/skills/并建软链接、严格区分全局与项目级Skill以防Description挤占启动上下文，何锦成、潇洒哥与大圣分别给出dbskill、Skills-Manager和Hook调用频次统计方案。曲直开源tufte-xiaohei-fusion与tufte-viz并分享“找痛点→刷X/GitHub→玩透→用skill-creator融合”心法，夙愿与麻麻叫你吃饭力荐FindSkill、mattpocock/teach及superpowers的/brainstorming。",
+          "speakers": [
+            "曲直",
+            "薇冷 Violet 黄德翔",
+            "夙愿学长 北京词元共振 苏鑫清",
+            "白锋",
+            "何锦成",
+            "麻麻叫你吃饭"
+          ]
+        },
+        {
+          "title": "Fable 5过山车、GLM-5.2逆袭与“模型水电煤化”思辨",
+          "category": "模型与行业",
+          "detail": "Claude Fable 5（Claude 5）上线即获赞“有边界感、会质疑前提”，却在6月13日突发下架封禁、月底再度回归；Opus 4.8被曝CC隐蔽检测代码且频繁403/降智，夙愿实测降级CC 2.1.68+4.8反而重现高智商。国产阵营迎来突破，开源GLM-5.2经假和尚34个Java文件真实Review测试与薇冷400-500K工具调用实测，首次被认可可平替Opus 4.6/4.8；月初tanneya、曲直、薇冷与少年游也深度辩论了企业迁移成本与模型厂定价权。",
+          "speakers": [
+            "薇冷 Violet 黄德翔",
+            "夙愿学长 北京词元共振 苏鑫清",
+            "假和尚",
+            "照烧鳗鱼",
+            "tanneya"
+          ]
+        },
+        {
+          "title": "自研Agent“Her”开启内测与WorkBuddy口碑逆袭",
+          "category": "AI工具与Agent",
+          "detail": "6月15日夙愿与小七姐团队打造的AI Agent产品“Her”（hersoul.cn）开启Mac端内测并发放100个内测码，麻麻叫你吃饭称赞其产品调性与品味极高。同期腾讯WorkBuddy因免翻墙、直连微信/企微、支持直接套用自有Skill与大A数据插件实现口碑逆袭，Aaron大雄与Jaclyn实测其日常电商数据处理和写标书远胜严重幻觉的QoderWork（Qwen3.7 Max）；骑猪追老虎、李晓雄等则围绕wx-cli与wechatDownload探索微信群助手与文章采集。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "Aaron大雄",
+            "Jaclyn",
+            "麻麻叫你吃饭",
+            "骑猪追老虎"
+          ]
+        },
+        {
+          "title": "“飞书+cc-connect+Mac mini”企业大脑与AI订阅ROI之辩",
+          "category": "商业与增长",
+          "detail": "曲直完整公开中小企业AI落地低摩擦方案：免费企业版飞书+cc-connect+24G Mac mini（配云同步热备）+Claude Max 20X/GPT Pro 20X，单机器人支持30+并发、每人独立记忆目录并锁死CLAUDE.md修改权限，既零培训门槛又能让全员对话回流形成企业大脑。围绕雾画纠结升级Claude MAX还是Codex MAX，曲直、林与雾画展开“消费还是投资”的ROI激辩，夙愿给出高性价比组合建议：CC Max 200美元配Codex中转API。",
+          "speakers": [
+            "曲直",
+            "雾画",
+            "夙愿学长 北京词元共振 苏鑫清",
+            "X-MAC",
+            "林"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "下一个 agent 永远无法访问本次对话。逐条穷举所有决策、约束、边界条件、被排除的方案，不做摘要，不只写重点。检验标准：任何人、任何 AI 只读这份文档，对所有决策零歧义、零追问。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-06-06",
+          "context": "闭门分享提出跨会话Handoff交接文档的硬核检验标准"
+        },
+        {
+          "quote": "Claude 5 给我的感觉更像人类了。不是语气和人设，是边界感。而且它现在似乎会质疑你问题中预设的前提，会更敏锐地联系上下文的规律进行作答。",
+          "speaker": "照烧鳗鱼",
+          "date": "2026-06-10",
+          "context": "首批深度体验Claude Fable 5后的直观交互体感"
+        },
+        {
+          "quote": "模型能力提上限，Harness 保下限。",
+          "speaker": "薇冷 Violet 黄德翔",
+          "date": "2026-06-12",
+          "context": "一针见血回答Claude Code好用靠模型还是靠工程框架"
+        },
+        {
+          "quote": "AI 学习是一门“干”的学问，只有在干，才能从中学会。所以一个月几千块钱的订阅费，就看你是把它当作消费还是当作投资了。",
+          "speaker": "曲直",
+          "date": "2026-06-12",
+          "context": "回应群友对多工具高额AI订阅费ROI的权衡与纠结"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "ai-dev-pipeline：夙愿AI闭门分享开源工作流",
+          "url": "https://github.com/suyuan2022/ai-dev-pipeline",
+          "why": "完整沉淀了6月闭门直播的Agent协作工程体系，涵盖需求拷问、PRD生成与跨会话聪明区上下文交接。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "tufte-xiaohei-fusion：信息可视化与漫画隐喻融合Skill",
+          "url": "https://github.com/quzhi-ai/tufte-xiaohei-fusion",
+          "why": "曲直融合Tufte信息设计与小黑漫画风格的爆款场景级Skill，能将复杂长文一键转为高认知密度图文总结。",
+          "sender": "曲直"
+        },
+        {
+          "title": "HerSoul：夙愿与小七姐团队自研AI Agent官网",
+          "url": "https://hersoul.cn",
+          "why": "团队All in打造的Mac端AI Agent内测产品，主打高审美品味、人格化协作体验与开放Skill扩展。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "obra/superpowers：编码Agent可组合工程方法论Skill集",
+          "url": "https://github.com/obra/superpowers",
+          "why": "内置/brainstorming、writing-plans等完整开发技能流，配合/grill-me在项目开工前做深度思维碰撞效果极佳。",
+          "sender": "麻麻叫你吃饭"
+        }
+      ]
+    },
+    "2026-07": {
+      "headline": "模型混战与防封突围：多Agent协同初成",
+      "summary": "7月是全年消息最密集的混战之月（2736条），Fable 5短暂解禁、GPT-5.6（Sol/Terra/Luna）与Opus 5轮番登场，伴随Anthropic严厉封号潮与暗降风波，倒逼群友形成系统化的防封策略与多模型组合拳。社群探索出Codex跨会话“蜘蛛网”协同、Fable架构+Codex/Kimi K3执行等分工范式，国产模型Kimi K3与GLM 5.2加速上位，夙愿团队也正式推出长期陪伴型AI产品Her。",
+      "keywords": [
+        "Fable 5",
+        "GPT-5.6 Sol",
+        "Claude防封",
+        "Codex跨会话",
+        "Kimi K3",
+        "GLM 5.2",
+        "多Agent协同",
+        "Her"
+      ],
+      "hot_topics": [
+        {
+          "title": "Claude大封号潮与Fable 5暗降风波",
+          "category": "模型与行业",
+          "detail": "Anthropic在7月发放Sonnet 5、短暂解禁Fable 5并推出Opus 5，同时掀起严厉封号潮并伴随工信部安全警示与封禁地下通道传闻。多位群友实测官方订阅Fable 5常被安全路由暗降至Opus 4.8却照扣高额额度，社群随之沉淀出CLI回退2.1.68、家宽IP、指纹浏览器、美区iOS订阅及优先使用网页版Code模式等抗封指南。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "wall💤",
+            "何涛",
+            "YY"
+          ]
+        },
+        {
+          "title": "GPT-5.6 Sol上线与Codex跨会话协同网络",
+          "category": "AI工具与Agent",
+          "detail": "OpenAI发布GPT-5.6系列并通过频繁重置额度与合并Chat/Work强力抢客，夙愿分享了用Codex主会话统筹大事项、自动派发并串联子会话的“蜘蛛网”工作法及自然语言定时巡检。针对5.6 Sol容易过度执行、跑偏及卡死的问题，群友还实践了用ccswitch把Codex订阅反代接入Claude Code以及改造sub2api自动重试的方案。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "林",
+            "觉醒",
+            "何锦成"
+          ]
+        },
+        {
+          "title": "多Agent做审分离与工程化防呆实践",
+          "category": "编程与工程",
+          "detail": "面对不同模型在思考深度、审美与成本上的差异，群友形成“Fable 5出架构方案并审校 + Codex/Kimi K3写代码执行”的Handoff分工模式。工程层面普遍采用git worktree避免多Agent文件打架、软链接统一跨端Skill、SSH+tmux跨机监工，并引入Rust编写的DCG终端命令拦截器与totalrecall会话摩擦提取工具。",
+          "speakers": [
+            "雾画",
+            "麻麻叫你吃饭",
+            "夙愿学长 北京词元共振 苏鑫清",
+            "封伟-数智化增长1",
+            "涛²⁰²²"
+          ]
+        },
+        {
+          "title": "国产模型上位：Kimi K3算力爆单与GLM 5.2替代",
+          "category": "模型与行业",
+          "detail": "在海外模型封号与限流夹击下，Kimi K3凭借“说人话”、前端审美出色和目标模式代码一遍过赢得高口碑，一度因算力紧缺暂停C端新用户订阅。GLM 5.2则成为高性价比主力，群友通过阿里云与火山引擎Coding Plan曲线购入并加装视觉MCP补足多模态，同时也直言部分模型输出“文字墙”影响阅读体验。",
+          "speakers": [
+            "雾画",
+            "林",
+            "夙愿学长 北京词元共振 苏鑫清",
+            "Ray",
+            "sudisc"
+          ]
+        },
+        {
+          "title": "“最后20%”专业瓶颈反思与Her伙伴发布",
+          "category": "方法论与认知",
+          "detail": "针对沉迷狂烧Token却无结果的现象，麻麻叫你吃饭点破AI能带来前80%的爽感，但真正决定交付的最后20%卡在人类自身专业深度；夙愿则总结出用顶级模型需给足客观事实、10倍目标且“不要教AI做事”。月底，夙愿团队正式推出主打长期记忆与人格化陪伴的AI伙伴Her（hersoul.cn），开启个人助理新探索。",
+          "speakers": [
+            "麻麻叫你吃饭",
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "觉醒",
+            "熊意如Bear"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "别折腾了，没有特征，就是乱杀，今天没封是没抽到你。你还能比 Mythos 写的木马病毒聪明？",
+          "speaker": "薇冷 Violet 黄德翔",
+          "date": "2026-07-01",
+          "context": "点评Claude封号潮下各类防封玄学的局限"
+        },
+        {
+          "quote": "开头那80% AI做的部分，token跑的呼呼的，无非就是让自己爽到了；真正难点就在后面20%，自己专业知识没有那么深度，明明知道AI知道，但自己到瓶颈问不出个所以然。",
+          "speaker": "麻麻叫你吃饭",
+          "date": "2026-07-23",
+          "context": "剖析Token消耗焦虑与项目无法交付的根因"
+        },
+        {
+          "quote": "现在谈 Agent 记忆和 Agent 自进化，都还是一些非常早期的探索。要真的等到模型通过大量的训练，原生具有持续学习或上下文学习的能力，才能真正做到改进自己。",
+          "speaker": "薇冷 Violet 黄德翔",
+          "date": "2026-07-23",
+          "context": "讨论梁文锋投资者交流会与AI持续学习前景"
+        },
+        {
+          "quote": "给 Fable 足够的客观事实信息和 10 倍大的目标，它是真有办法至少规划出 5 倍的方案或者干出 5 倍的活。漏了一点：不要教 AI 做事，尽量不要加入你的判断和建议。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-07-24",
+          "context": "分享释放顶级推理模型规划上限的核心心法"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "GPT-5.6 官方提示词指南（Prompt Guidance）",
+          "url": "https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6",
+          "why": "OpenAI官方针对GPT-5.6推理特性的提示词最佳实践，可有效缓解旧Skill导致5.6过度执行与变慢的问题。",
+          "sender": "觉醒"
+        },
+        {
+          "title": "web-access（本机浏览器登录态操控 Skill）",
+          "url": "https://github.com/eze-is/web-access",
+          "why": "经群友魔改并同步给本机全部Agent后，可直接复用真实浏览器登录态完成网页读取与交互。",
+          "sender": "林"
+        },
+        {
+          "title": "新版 Codex 总要重连怎么解决？",
+          "url": "https://oiwu7t09wwq.feishu.cn/docx/TkoKdpcZwol6arxMtNbcg10Znig?from=from_copylink",
+          "why": "针对新版Codex频繁断连重连痛点的实操排障文档，直击高频开发卡点。",
+          "sender": "何锦成"
+        },
+        {
+          "title": "为什么梁文锋如此独特",
+          "url": "https://mp.weixin.qq.com/s/k6v6XtWCCWmr-scCoRG7gg",
+          "why": "深度剖析DeepSeek技术定力与持续学习路线，引发群内关于模型原生进化与Agent边界的深度思辨。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        }
+      ]
+    },
+    "2026-08": {
+      "headline": "Harness祛魅与企业真落地：告别给模型擦屁股",
+      "summary": "8月社群进入冷静沉淀与方法论升级期（1494条消息），围绕WorkBuddy、Manus与AI-Native SDLC展开对Harness本质的深度祛魅，达成“不再用提示词给弱模型擦屁股”的共识。同时，曲直带来40人企业AI落地与经营变现的硬核连载复盘，Grok 4.6、GLM 5.3、DeepSeek视觉版及神秘“牛来”模型接连登台，多机+Mac mini+NAS成为硬核玩家的标配工作台。",
+      "keywords": [
+        "Harness工程",
+        "企业AI落地",
+        "Grok 4.6",
+        "GLM 5.3",
+        "牛来ox-alpha",
+        "WorkBuddy",
+        "多机协同NAS",
+        "AI-Native SDLC"
+      ],
+      "hot_topics": [
+        {
+          "title": "Harness本质之辩：拒绝用工程给模型缺陷擦屁股",
+          "category": "方法论与认知",
+          "detail": "借WorkBuddy走红、Manus“拎包入住”体验以及Anthropic发布AI-Native SDLC手册，群友深入拆解Harness的价值在于框住技术边界、服务大众用户。薇冷与夙愿进一步指出不要“强模型编排、便宜模型执行”，更不必耗费精力写复杂指令去给模型性格缺陷擦屁股，因为提示词乃至上下文工程的大量dirty work终将被下一代模型吞噬。",
+          "speakers": [
+            "薇冷 Violet 黄德翔",
+            "夙愿学长 北京词元共振 苏鑫清",
+            "#米尼AI企培",
+            "觉醒",
+            "何涛"
+          ]
+        },
+        {
+          "title": "企业AI落地深度复盘：从全员提效到经营变现",
+          "category": "商业与增长",
+          "detail": "曲直连续分享三篇一线实践：先用“5个GPT账号+1台Mac mini+飞书”为40多名同事低成本搭建共用AI办公电脑，随后直面老板“用了两年为什么没变现”的灵魂追问，转向以经营约束倒推AI介入点并梳理L1-L6个人AI能力阶梯。此外他还开发并发布了用于线下破冰自我介绍的小产品「照面」。",
+          "speakers": [
+            "曲直",
+            "雾画",
+            "tanneya",
+            "二宝·老板AI社群·瘦60斤"
+          ]
+        },
+        {
+          "title": "八月新模型实测：Grok 4.6、GLM 5.3与神秘“牛来”",
+          "category": "模型与行业",
+          "detail": "xAI发布Grok 4.6并引发群内99刀三个月Heavy薅羊毛潮，但夙愿实测一晚烧50刀编程性价比欠佳；智谱推出800B开源SOTA GLM 5.3并开放免费网络安全测试，DeepSeek上线V4-Flash-Vision-Exp视觉模型。OpenRouter上的神秘隐身模型ox-alpha（牛来模型）凭借低价和超预期表现一度刷屏。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "Super Su",
+            "林",
+            "雾画"
+          ]
+        },
+        {
+          "title": "多设备协同工作台：Mac mini中控与NAS指挥部",
+          "category": "硬件与效率",
+          "detail": "群友从单机对话迈向多机并发调度：何涛与麻麻叫你吃饭探讨Mac mini在后台Computer Use与跨系统操控Windows上的显著优势，雾画则跑通了“台式机+两台笔记本+绿联云NAS映射盘+Deskflow键鼠互通+飞书对齐”的多项目工作流。针对微信Bot单轮上限10条消息的底层限制，群内总结出自用选飞书、对外客服选企微的实战通道策略。",
+          "speakers": [
+            "雾画",
+            "何涛",
+            "麻麻叫你吃饭",
+            "封伟-数智化增长1",
+            "林"
+          ]
+        },
+        {
+          "title": "防脱轨提示词、FDE学习法与反向分流防封技巧",
+          "category": "编程与工程",
+          "detail": "针对GPT-5.6 Sol爱把简单任务复杂化的问题，夙愿开源了“干活之前先说清楚”前置确认模板、FDE企业咨询一线快速吃透陌生领域的学习提示词，以及whatis图文HTML解释和claude-cleanup缓存清理等自改Skill。同时，群友分享了基于中国IP段反向全局代理防Claude封号，以及用GitHub私仓让Manus与ChatGPT Pro双AI对抗迭代的创意流程。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "觉醒",
+            "何锦成",
+            "杨柳",
+            "林"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "不要试图通过提示词和 Harness 去给模型的性格缺陷擦屁股，要去找到那个让我自己满意的模型。",
+          "speaker": "薇冷 Violet 黄德翔",
+          "date": "2026-08-21",
+          "context": "探讨跨模型工作流适配困境时的核心判断"
+        },
+        {
+          "quote": "企业 AI 落地真正难的，是先看清公司想改变什么结果，找到真正限制这个结果的约束，再用最小实验验证 AI 应该介入哪里。",
+          "speaker": "曲直",
+          "date": "2026-08-27",
+          "context": "回答老板追问AI变现后的企业落地方法论总结"
+        },
+        {
+          "quote": "不管 Codex 有没有重置、到什么时候重置、今天会不会重置，都不是我们应该关心的事情。能用就用，不能用就等，或者买。在这上面浪费的注意力成本大于得到的 token。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-08-20",
+          "context": "劝诫群友摆脱免费重置焦虑、聚焦真正产出"
+        },
+        {
+          "quote": "从最初的提示词工程到上下文工程，本质上都是在给模型目前缺陷擦屁股，并且所有这些肯定会被模型吞噬——那这很好，证明我们干的这些 dirty work 可以不用干了。",
+          "speaker": "薇冷 Violet 黄德翔",
+          "date": "2026-08-31",
+          "context": "预判GPT-6 Astra前夕AI应用开发范式演进"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "Anthropic 官方手册：The AI-Native SDLC Playbook",
+          "url": "https://claude.com/blog/the-ai-native-sdlc-playbook",
+          "why": "系统拆解AI原生软件开发生命周期的最佳实践，帮助团队从零散提效走向体系化研发流程。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "5个GPT账号 + 一台Mac mini：给40多名同事搭共用AI办公电脑复盘",
+          "url": "https://my.feishu.cn/docx/TkLidNl8coVVVsxjfNyc7wEWnrd?from=from_copylink",
+          "why": "真实详尽的中小企业低成本AI落地全记录，覆盖账号复用、飞书接入与全员推广踩坑。",
+          "sender": "曲直"
+        },
+        {
+          "title": "FDE工程师如何快速吃透陌生领域？一线天天用的提示词开源",
+          "url": "https://mp.weixin.qq.com/s/1gx4VgPDxgPBFgXMbEyqCw",
+          "why": "将晦涩的专业书籍、课程和录音转化为外行可读至专家80%水平的实战学习提示词模板。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "ChatGPT Model Route Inspector（模型路由检测插件）",
+          "url": "https://chromewebstore.google.com/detail/chatgpt-model-route-inspe/fbbnebcnkekjjmenncangmdhojamjcli?pli=1",
+          "why": "一键查看网页版ChatGPT后台实际路由到的模型版本，快速排查隐蔽降智问题。",
+          "sender": "花满楼"
+        }
+      ]
+    },
+    "2026-09": {
+      "headline": "双王迭代与信任博弈：归零磨刀与AI造片时刻",
+      "summary": "9月迎来GPT-6 Astra与Claude Opus 5.5两大重磅代际升级（1363条消息）：GPT-6触发全员清空旧AGENTS.md的“归零消融”重构潮，而Claude Opus 5.5则以3D游戏与代码生成定格动画短片引爆全场惊叹。另一面，Anthropic封号1140万、中转站6TB泄密及OpenAI并发降智引发对模型厂商治理的强烈声讨，社群也在高歌猛进中回归对人类专业深度、NPD风险与OPC商业心态的冷静审视。",
+      "keywords": [
+        "GPT-6 Astra",
+        "Claude Opus 5.5",
+        "AGENTS.md归零实验",
+        "代码生成视频",
+        "中转站6TB泄密",
+        "防封保姆教程",
+        "Human-in-the-loop",
+        "OPC心态"
+      ],
+      "hot_topics": [
+        {
+          "title": "GPT-6 Astra发布与AGENTS.md“归零消融”磨刀潮",
+          "category": "编程与工程",
+          "detail": "GPT-6 Astra上线首日，夙愿与薇冷即发起“磨刀”实验：指出给GPT-5.6防飘的旧规则反会束缚GPT-6，建议备份并删除全局AGENTS.md与Skills做归零消融，按最新官方指南打造Agent指令优化器。群友同时对GPT-6主动性偏弱、高并发触发路由降智和at capacity报错展开排查，并实测ModelTrace归因工具与codex-chatgpt-web本地桥接方案。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "何涛",
+            "麻麻叫你吃饭",
+            "微观史"
+          ]
+        },
+        {
+          "title": "Claude Opus 5.5封神：3D小游戏与代码造片震撼全场",
+          "category": "模型与行业",
+          "detail": "9月23日发布的Claude Opus 5.5凭借“Opus 4.6的活人感+Fable 5.1的聪明才智+更耐造额度”迅速征服群友，一句话生成的3D版CF运输船、3D QQ飞车与三维鹈鹕骑车Demo刷屏。薇冷更以“语音口述半小时创意+总导演自主编排+阿里云TTS API”实测Opus 5.5用代码产出定格动画短片，感叹人人拍出故事片的门槛已被彻底击穿。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "麻麻叫你吃饭",
+            "风起",
+            "Peter"
+          ]
+        },
+        {
+          "title": "封号1140万、中转站6TB泄密与模型厂信任危机",
+          "category": "模型与行业",
+          "detail": "Anthropic累计封禁1140万账号并抛出“蒸馏”指控，叠加安全研究员曝出某中国头部LLM中转商6TB Fable数据（含SSH Key、阿里云Key与GitLab Token）泄露，引爆群内对隐私安全与大厂双标的激辩。薇冷呼吁建立“发布后降智必须补偿”的治理框架，夙愿也在封掉30多个号后在公众号与X开源了9月最新Claude Max抗封保姆级教程。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "幽白",
+            "薇冷 Violet 黄德翔",
+            "何涛",
+            "风起"
+          ]
+        },
+        {
+          "title": "个人全能助理深化：微信解密、Mac Mini私云与新生态",
+          "category": "AI工具与Agent",
+          "detail": "何涛演示让GPT-6自主检索方案破解本地微信数据库并与桌面端Codex打通，配合家中不休眠Mac Mini实现手机远程控屏的私人云助理。业务与生态侧，曲直的「照面留念」小程序正式过审上线，伊登展示用新模型Jev+Hypit实现“商品自动匹配AI数字达人出片”，群友还体验了千问办公、Meta Muse与开放银联直充的Grok订阅。",
+          "speakers": [
+            "何涛",
+            "曲直",
+            "Yeadon伊登",
+            "Peter",
+            "薇冷 Violet 黄德翔"
+          ]
+        },
+        {
+          "title": "AI高速演进下的“人”：领域深度、防NPD与OPC心态",
+          "category": "方法论与认知",
+          "detail": "面对模型能力以月为单位跃升，夙愿直言只要人不参与验收与决策，长周期下AI把项目搞烂的概率必将上升，“真正的解决方案还是人本身懂这个领域”，并提醒警惕长期面对顺从AI把自己惯成NPD。薇冷则强调Human-in-the-loop正不断上移至宏观决策层，个体无论身处职场还是独立创业，都必须具备对市场商业结果负责的OPC心态。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "无忆",
+            "X-MAC",
+            "无风不起浪"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "不管怎么样，只要人不验收、不参与决策，把时间维度拉长，模型把项目搞得稀巴烂的概率是慢慢变高的。真正的解决方案，还得是人本身就懂这个领域。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-09-06",
+          "context": "点评AI辅助开发走偏的本质与人类不可替代壁垒"
+        },
+        {
+          "quote": "用个形象的比喻，就是 GPT-6 拿起手术刀就准备大干特干了，而 Fable 是拿着止血钳开始全盘止血。",
+          "speaker": "麻麻叫你吃饭",
+          "date": "2026-09-05",
+          "context": "对比GPT-6与Fable 5.1执行诊断任务的行为风格"
+        },
+        {
+          "quote": "A\\ 是真小人封号，O÷ 是伪君子，给你 capacity 和中转到 Luna。",
+          "speaker": "薇冷 Violet 黄德翔",
+          "date": "2026-09-26",
+          "context": "辛辣锐评Anthropic封禁与OpenAI隐性降智策略"
+        },
+        {
+          "quote": "不管还在公司里还是主动或被迫自主做生意，都得有 OPC 的心态——只要自己有能力、运用好，更重要的是为市场商业结果负责，而不是只做好分配任务。",
+          "speaker": "薇冷 Violet 黄德翔",
+          "date": "2026-09-30",
+          "context": "讨论AI时代个体职业护城河与一人公司生存之道"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "OpenAI 最新模型（GPT-6）官方提示词最佳实践",
+          "url": "https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices",
+          "why": "GPT-6时代重写AGENTS.md与优化Skill指令的一手官方指南，避免沿用旧模型约束造成负优化。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "ModelTrace（大模型降智归因检测网站）",
+          "url": "https://xqy2006.github.io/ModelTrace/",
+          "why": "经群主实测准确度较高的模型归因工具，可直观验证当前会话是否被暗中降智路由。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "codex-bridge-chatgpt（Codex 与 ChatGPT 桥接项目）",
+          "url": "https://github.com/anightmonarch/codex-bridge-chatgpt",
+          "why": "探索将网页端高阶Pro推理能力与本机Codex工具调用打通的开源桥接方案。",
+          "sender": "微观史"
+        },
+        {
+          "title": "Claude Opus 5.5 官方发布页",
+          "url": "https://www.anthropic.com/claude-opus-5-5",
+          "why": "9月现象级SOTA模型的官方发布介绍，见证代码交互、3D游戏与视频创作能力的跨代突破。",
+          "sender": "薇冷 Violet 黄德翔"
+        }
+      ]
+    },
+    "2026-10": {
+      "headline": "松绑许愿提示词，终端可视化破局注意力瓶颈",
+      "summary": "10月群内一边应对Anthropic上半年封号1140万与S-1招股书发布后的严苛风控潮，一边迎来Prompt方法论的关键拐点：面对Opus 5.5、Fable 5.5与GPT-6 Astra等前沿模型，从“教步骤”转向“给目标+解约束+夸夸许愿”。下旬焦点直指“Token越来越廉价而人的注意力才是Agent瓶颈”，夙愿开源终端图文/Mermaid渲染工具agent-visual，并跑通Mac mini双虚拟机+Tailscale+LCU+Firstmate的7×24多Agent协作链路。",
+      "keywords": [
+        "Opus 5.5",
+        "许愿式提示词",
+        "agent-visual",
+        "LCU Computer Use",
+        "Claude防封与KYC",
+        "Firstmate多Agent",
+        "Mac mini Tart虚拟机",
+        "注意力瓶颈"
+      ],
+      "hot_topics": [
+        {
+          "title": "从“教步骤”到“解开约束”：前沿模型许愿式提示词与神级Prompt迭代",
+          "category": "方法论与认知",
+          "detail": "夙愿指出2023-2024年“不能写许愿式提示词、要一步步规定步骤”的经验已成思维惯性，面对Opus 5.5、Fable 5.5和GPT-6 Astra等具备审美与洞察力的模型，应给出清晰目标、解开系统约束并多夸多捧；10月26日更结合Anthropic研究员博客迭代出“真实行家视角+新手错因+第一性原理推翻前提”三段式神级Prompt。同时群友针对GPT-6.1 Sol和Kimi 3.1 Pro的“防御性编程”与过度测试展开排雷，探讨用DeepSeek抓要害来反向纠偏。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "觉醒",
+            "林"
+          ]
+        },
+        {
+          "title": "注意力成为Agent瓶颈：终端图文渲染agent-visual与Firstmate单口调度",
+          "category": "AI工具与Agent",
+          "detail": "围绕“Token越来越廉价、人的注意力越来越宝贵”，夙愿分享同时运行十几个Agent工作区、日耗约30亿Token（相当于2个Claude Max 20x）的实战，借助Firstmate做统一总控避免窗口频繁切换，并在月底开源agent-visual，让Claude Code与Pi直接在CLI终端内渲染Mermaid流程图与图片，消除打开外部HTML造成的注意力割裂。薇冷与无忆也深入探讨了如何建立外部可验证标准来审查AI黑盒推导过程。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "冯灿",
+            "无忆"
+          ]
+        },
+        {
+          "title": "LCU跨端Computer Use与Mac mini双虚拟机7×24助理架构",
+          "category": "硬件与效率",
+          "detail": "夙愿拆解公司两台Mac mini分工（盯用户微信群自动收集Bug、跑代码测试），并演示用命令行可控的Tart在一台高内存Mac mini上开双macOS虚拟机跑Hermes，再配合Tailscale打通MacBook实现“镜像可迁移、本机关机不断线”的云端助理。同时引入开源项目lcu，让Claude Code或Grok Bot直接调用Codex的Computer Use，结合苹果手机镜像自动逛淘宝比价及对接苹果客服。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "雾画",
+            "风起",
+            "麻麻叫你吃饭"
+          ]
+        },
+        {
+          "title": "Claude最严封号潮与S-1招股书后的防封订阅攻防",
+          "category": "模型与行业",
+          "detail": "随着Anthropic发布S-1招股书（披露违规用户占营收5%-7%、个人用户占20%）、上半年封号1140万及安卓App读SIM卡连环封号曝光，群内密集实测防封与订阅链路。大家摸清了比特浏览器需回退146内核、60元以上独享静态住宅IP（如荔枝IP）、Proton邮箱绑定恢复邮箱防漏信、美区Apple ID礼品卡提前充值自动续费与Starryblu卡段风险，以及中国护照过KYC与申诉解封实战。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "无风不起浪",
+            "雾画",
+            "Super Su"
+          ]
+        },
+        {
+          "title": "多模型横向实测：Opus 5.5封神、Gemini 4崛起与GPT-6/Grok Bot混战",
+          "category": "编程与工程",
+          "detail": "群友高频对比各家主力模型体感：薇冷给出评级称Opus 5.5是唯一真神、Gemini 4在文字与前端能力上暴打Sonnet 5.5与GPT-6.1 Sol，湛如传媒实测GLM 5.3单月跑大几十亿Token稳定靠谱，而GPT-6.1 Sol因慢、防御性强且易改出“屎山”频遭吐槽。此外Grok Bot凭借接入Opus 5.5、云电脑完整Harness与本地代理转发走红，也有群友用开源REA配Codex逆向复刻桌面软件及折腾notion_manager反代。",
+          "speakers": [
+            "薇冷 Violet 黄德翔",
+            "湛如传媒总号 15313579657",
+            "麻麻叫你吃饭",
+            "sky陈天"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "AI 生成内容的 Token 是越来越廉价的，而人的注意力是越来越宝贵的",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-10-31",
+          "context": "开源agent-visual并剖析Agent时代人类注意力瓶颈"
+        },
+        {
+          "quote": "我们如果还在用 23 年 24 年的思维去写给 AI 的提示，反而让 agent 寸步难行，这是一种需要及时调整的思维惯性",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-10-05",
+          "context": "分享Opus 5.5等前沿模型给目标加少约束心法"
+        },
+        {
+          "quote": "one shot 牛逼不一定证明模型和 Harness 是无敌的, 但是 one shot 都不行一定做什么都不行",
+          "speaker": "薇冷 Violet 黄德翔",
+          "date": "2026-10-11",
+          "context": "探讨one-shot作为模型与Harness平均水准标尺"
+        },
+        {
+          "quote": "一切皆为概率，把自己能做的都做了，封号的概率降到最低",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-10-12",
+          "context": "回应群友指纹浏览器与防封环境配置讨论"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "agent-visual：终端内直接渲染Mermaid图表与图片的开源项目",
+          "url": "https://github.com/suyuan2022/agent-visual/blob/main/README.zh-CN.md",
+          "why": "夙愿开源的CLI可视化工具，消除纯文字墙和跳转浏览器看HTML的注意力割裂，支持Claude Code与Pi。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "lcu：让Claude Code等外部Agent调用Codex Computer Use",
+          "url": "https://github.com/amontlabs/lcu",
+          "why": "可在Apple Silicon Mac上把Codex控屏能力接入任意Agent，结合手机镜像实现自动逛淘宝与重复操作。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "Claude注册、环境隔离与防封实操教程（X长文）",
+          "url": "https://x.com/suyuan1711/status/2102744129235193975?s=20",
+          "why": "10月群内反复引用的防封基准文档，涵盖指纹浏览器、静态住宅IP、设备指纹清理与iOS订阅全链路。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "Anthropic S-1 SEC上市申报官方公告",
+          "url": "https://www.anthropic.com/news/s1-sec",
+          "why": "群内借招股书数据看清Anthropic营收结构（个人用户占20%、违规账号占5%-7%），理性理解其风控逻辑。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        }
+      ]
+    },
+    "2026-11": {
+      "headline": "省Token与全量上下文：个人助理与内容工厂起飞",
+      "summary": "11月以4059条消息创下Q4活跃峰值。Fable 5.2上线撞上Anthropic 11·12最严风控新规，夙愿发出被封30多号沉淀的2万字《Claude防封终极版》并接下首个海外商单；11月18日夙愿与单月烧600亿Token的何锦成举办超百人闭门直播，拆解save-my-tokens、“Context No Control”、AB打标审美蒸馏与全自动视频剪辑工作台引发全群刷屏复盘。月末OpenMausBot与录音豆/健康档案多Bot互通落地，个人助理迈向主动协同。",
+      "keywords": [
+        "Fable 5.2",
+        "save-my-tokens",
+        "Context No Control",
+        "AI内容工厂",
+        "Claude防封终极版",
+        "OpenMausBot",
+        "Gemini 4写作",
+        "多Bot个人助理"
+      ],
+      "hot_topics": [
+        {
+          "title": "超百人闭门直播与全群复盘：save-my-tokens与“Context No Control”范式",
+          "category": "方法论与认知",
+          "detail": "11月18日夙愿与何锦成举办超百人（临时换腾讯会议室）3小时闭门直播并开源save-my-tokens，揭开额度白烧的四大隐形黑洞：僵尸Skill/MCP常驻、会话放凉缓存失效、子代理拆分过细，以及上下文压缩用Haiku比Fable省16倍。直播核心提出“Context No Control（穷凶极恶给足上下文、少写步骤约束）”与AB并排打标蒸馏审美，引发30余位群友刷屏复盘，直击“接触AI早反被老经验束缚”的痛点。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "何锦成",
+            "苏立行",
+            "卡飞猫"
+          ]
+        },
+        {
+          "title": "日烧20亿Token的内容工厂：Fable 5.2重塑自媒体剪辑与变现红利",
+          "category": "商业与增长",
+          "detail": "何锦成分享用Fable 5.2配合神级提示词两天狂烧40亿Token重构AI剪辑与内容工厂，借手机拍摄+AI全自动剪辑实现单人运营三个视频号、周更十条以上并立下12月发150条视频的Flag，强调视频号下沉市场兼具流量与商单变现，要在国产模型追平Opus 5.5前吃透窗口红利。夙愿也借2万字防封长文拿下首个海外产品商单，跑通“出海赚美金”的新变现模式。",
+          "speakers": [
+            "何锦成",
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "二宝·老板AI社群·瘦60斤"
+          ]
+        },
+        {
+          "title": "Fable 5.2与Gemini 4混编工作流：清理旧Skill、去AI味与模型接力",
+          "category": "编程与工程",
+          "detail": "随着Fable 5.2与Gemini 4（Argon/Carbon/Neon）登场，群内跑出高效混编流：用对话舒服的Gemini 4 Neon快速对齐Context、筛选真正值得做的事，再交由Fable 5.2长程专注执行与验收，代码审查配GPT-6.2 Astra。同时大家发现重型Skill（如Superpower）和堆积五六百个旧Skill反而污染AI智商与注意力，须定期让新模型清理旧规则，并在文案环节结合Gemini 4与“资深中文编辑去AI味Skill”提升成稿率。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "何锦成",
+            "余生姜｜AI落地"
+          ]
+        },
+        {
+          "title": "OpenMausBot与多Bot互通：接通录音豆和健康档案的“贾维斯”实战",
+          "category": "AI工具与Agent",
+          "detail": "针对Grok Bot模型不可控与限额缩水，夙愿实测力推开源平替OpenMausBot（mausbot.com）接入自有Claude/Codex订阅，并展示多Bot数据互通的完整闭环：睡前随口聊辅酶Q10，经录音豆和健康档案输入Context后，健康Bot连夜查临床文献定标准，转交Shopping Bot翻差评并直接发回商品链接与截图；另有Bot自动接管京东短信验证码与跨Bot修VPS漏洞。月底群内还体验豆包主动助理“小豆”并精读Perplexity三篇持久上下文译文。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "X-MAC",
+            "Peter",
+            "稳掌三界权"
+          ]
+        },
+        {
+          "title": "11·12最严风控与2万字“Claude焚诀”：苹果72小时风控与出口IP体检",
+          "category": "硬件与效率",
+          "detail": "11月12日Anthropic最严风控生效，叠加App Store礼品卡支付收紧（多次72小时审核申诉）及月底“大赦天下”批量解封，群内围绕夙愿总结30多号血泪史写成的2万字防封终极版展开攻防。群友归纳出支付稳定性排序（海外借记卡>App Store+PayPal>礼品卡>虚拟卡），高频使用超严苛IP检测站egress-observatory、cleanip.io及AI资产比价站priceai.cc，同时预警Gemini Ultra低价Bug共享号的封号与额度被盗风险。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "林",
+            "风起",
+            "Super Su"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "23年就开始用ChatGPT的人，因为过去的经验束缚，可能现在用起 Agent 反而比现在才开始接触 AI 的人还菜。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-11-29",
+          "context": "感叹模型能力跃迁与老玩家的思维惯性束缚"
+        },
+        {
+          "quote": "这些答案一定是隐藏在模型的训练权重和智慧中，只不过我们之前没有激活它们。而如果模型本身不知道，就是不知道，那是凹不出来的",
+          "speaker": "薇冷 Violet 黄德翔",
+          "date": "2026-11-13",
+          "context": "拆解如何用行家标准与评估框架激活SOTA模型能力"
+        },
+        {
+          "quote": "如果后续模型能力再上升，什么时候国产模型能够实现现在opus 5.5的效果，那一些红利将会消失。所以就趁现在拼了命的干。",
+          "speaker": "何锦成",
+          "date": "2026-11-12",
+          "context": "分享用Claude批量产出高质量视频号内容的窗口红利"
+        },
+        {
+          "quote": "当所有人都在质疑说到底行不行的时候，山那边到底有什么？想要了解答案，最简单的方式就是翻过山，看看山那边到底有什么",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-11-18",
+          "context": "鼓励群友亲手实测探索而不被二手质疑吓退"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "save-my-tokens：多端通用Token消耗排查与上下文瘦身工具",
+          "url": "https://github.com/suyuan2022/save-my-tokens",
+          "why": "夙愿11月闭门直播开源，帮助定位僵尸Skill/MCP与缓存失效黑洞，实测大幅降低日常Token空转。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "OpenMausBot：支持接入任意模型的开源版Grok Bot",
+          "url": "https://mausbot.com/",
+          "why": "复刻Grok Bot体验且可自由接入Claude Code或Codex订阅，彻底解决官方模型不可控问题。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "Egress Observatory：超严格代理出口IP纯净度检测工具",
+          "url": "https://blackslience-reaper.github.io/egress-observatory/",
+          "why": "比常规ping0更严苛的机房/住宅IP体检站，帮助群友精准定位Claude与Google风控隐患。",
+          "sender": "林"
+        },
+        {
+          "title": "万字长文：封了30多个号换来的Claude防封保姆级教程（2026年11月最新）",
+          "url": "https://mp.weixin.qq.com/s?__biz=Mzg5OTg3NDExMQ==&mid=2247490246&idx=1&sn=f5693a557256279af05d2f5f07f8dff5&chksm=c18d3f43db6ad28770cc330af2ad2165513f8d0dd25792ec0c091efa83896c1cf0f964002ede&mpshare=1&scene=1&srcid=1114FC7sOkqrep4OX6fGku8O&sharer_shareinfo=d9632ede20d7074562d6b3536ddc6567&sharer_shareinfo_first=d9632ede20d7074562d6b3536ddc6567#rd",
+          "why": "集大成式防封实战手册，内置设备指纹清理Skill、Clash断网防漏、破苹果72小时风控与申诉退款模板。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        }
+      ]
+    },
+    "2026-12": {
+      "headline": "总控协同与6.3破界，百人续费奔赴2027",
+      "summary": "12月迎来模型与Agent架构双重高潮：GPT-6.3 Astra携零视频模型生成三维《千里江山图》的3D实力与高信噪比上下文震撼回归，OpenAI实时控屏Skydive发布却遭微信秒踢引发“第二次3Q大战”热议；工程层全面迈向Orca多机总控调度与“HTML一等公民”交互。12月18日夙愿与何锦成举办2026收官直播，提炼审片台“填空题变选择题”、VISION对齐与个人记忆决策系统，超百位老群友当晚续费迈向2027。",
+      "keywords": [
+        "GPT-6.3 Astra",
+        "Skydive实时控屏",
+        "Orca多机总控",
+        "HTML一等公民",
+        "验证闭环与100x决策",
+        "审片台交互",
+        "VISION对齐",
+        "2027社群升级"
+      ],
+      "hot_topics": [
+        {
+          "title": "GPT-6.3 Astra震撼回归与Skydive控屏：3D破界与“第二次3Q大战”",
+          "category": "模型与行业",
+          "detail": "GPT-6.3 Astra发布引发群友集体实测：薇冷全程不用任何AI视频模型，仅靠6.3 Astra无人值守自主编码与验证即产出3D短片及三维版《千里江山图》并开源提示词库mineral-peaks；夙愿实测其上下文抓取信噪比极高，同任务不到300K即跑完。随后OpenAI推出实时控屏功能Skydive，虽能数分钟整理6000个微信联系人标签，但挂后台即被微信强踢下线，引发“第二次3Q大战”讨论及Pro 200每周仅够跑10小时的额度测算。",
+          "speakers": [
+            "薇冷 Violet 黄德翔",
+            "夙愿学长 北京词元共振 苏鑫清",
+            "朱国庆",
+            "何涛"
+          ]
+        },
+        {
+          "title": "Orca与Agent Swarm多机总控：团队协作落地与遥测隐私排查",
+          "category": "AI工具与Agent",
+          "detail": "“一个主控Bot调度多个Worker”成为12月核心范式：sky陈天分享将Orca Bot接入公司群的团队实战，一举解决多人共享Claude、任务并发排队、群体反馈沉淀成Skill以及跨Mac mini/MacBook/Linux服务器分配算力的难题；无风不起浪在Orca上跑通ChatGPT审核、Claude执行的双模型互审。同时无风不起浪深度扒出Orca默认PostHog遥测与T3 Code 11月底“零遥测言行不一”的隐私危机，提醒敏感代码环境注意边界。",
+          "speakers": [
+            "sky陈天",
+            "夙愿学长 北京词元共振 苏鑫清",
+            "无风不起浪",
+            "薇冷 Violet 黄德翔"
+          ]
+        },
+        {
+          "title": "超越“一句话许愿100x”：验证闭环、非程序员进阶与“逆向毁掉五年”警示",
+          "category": "方法论与认知",
+          "detail": "针对爆火的“把系统优化100倍”许愿Prompt，夙愿与薇冷冷静拆解：缺乏可靠外部验证机制与反馈闭环的纯许愿极易因幻觉把项目搞砸，真正100x靠的是“让问题不是问题”的战略决策。针对不懂编程如何用好AI，夙愿提出应向同起点但借AI跑通结果的人学习，避开顶尖研究员的“知识诅咒”；此外一篇“如何隐蔽让年轻人五年一事无成”的逆向Prompt在群内引发集体警醒，薇冷直指须逃离“只给掌声不掏钱的同温层”，接受真实市场买单检验。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "觉醒",
+            "李晓雄"
+          ]
+        },
+        {
+          "title": "HTML一等公民与审片台革命：把“填空题”变成“选择题”的人机交互",
+          "category": "编程与工程",
+          "detail": "群内聚焦如何终结AI“文字墙”与多轮拉扯：夙愿与薇冷倡导“把HTML视作一等公民”，通过沉淀组件库、设计系统与Linter锁定输出风格，讨论Infinitary、open-artifacts及“电梯汇报测试”压字数技巧，并分享“只有最后一次修改机会”的深度对齐Prompt。12月18日直播后，针对何锦成的视频审片台，夙愿进一步提炼“加一个‘我也不知道怎么改’按钮，让AI给3种改法并反教专业术语”的交互范式，将跨行改稿的填空题变成选择题。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "薇冷 Violet 黄德翔",
+            "何锦成",
+            "无忆"
+          ]
+        },
+        {
+          "title": "2026年度收官直播与2027续费升级：从踩坑排雷到个人记忆与AI投研团队",
+          "category": "商业与增长",
+          "detail": "12月18日夙愿与四个月涨粉7万的何锦成举办3小时年度收官闭门直播，实战演示kunchenguid/vision项目对齐与多AI协同工作流，并复盘全年2.5万条群聊开启2027年老友199元续费（超百人当晚刷屏续费），宣布升级自用配置专区、全年12场闭门直播与百万字飞书知识库。同月夙愿开通X创作者收益开始赚美金、拆解土区Gemini Ultra与priceai.cc实卡ChatGPT Plus避坑攻略，并在19日给出“个人记忆+多空双视角自动化投研Agent团队”架构。",
+          "speakers": [
+            "夙愿学长 北京词元共振 苏鑫清",
+            "何锦成",
+            "稳掌三界权",
+            "Super Su"
+          ]
+        }
+      ],
+      "golden_quotes": [
+        {
+          "quote": "在教程可能下个月就作废的时代，网上的学习资料和二手资讯是最不值钱的；真正值钱的，是能让你动手做出改变的东西，以及你真正动手卡住的时候，立马有个地方有人能帮你解决。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-12-18",
+          "context": "年度收官直播后复盘2.5万条群聊并开启2027续费"
+        },
+        {
+          "quote": "有时候我们跟 AI 来来回回折腾十几轮，就是因为自己没有这个领域的专业知识，明明能判断好坏，但是不知道怎么表达。这种时候就可以让 AI 把填空题变成选择题。",
+          "speaker": "夙愿学长 北京词元共振 苏鑫清",
+          "date": "2026-12-19",
+          "context": "结合何锦成视频审片台提炼跨领域改稿交互范式"
+        },
+        {
+          "quote": "绝不能让他独立做一个作品丢给陌生人，去赚一笔不靠公司背书、纯由陌生人自愿买单的收入——因为市场和真实用户是最冷酷的测谎仪",
+          "speaker": "薇冷 Violet 黄德翔",
+          "date": "2026-12-14",
+          "context": "讨论逆向Prompt警示“给掌声不掏钱的同温层”陷阱"
+        },
+        {
+          "quote": "对标行业顶级的可能学到一些理论，但落地的话还是找比自己多半步或一步的更好。",
+          "speaker": "觉醒",
+          "date": "2026-12-14",
+          "context": "探讨非编程背景如何跨越知识诅咒向同路人学AI实践"
+        }
+      ],
+      "featured_resources": [
+        {
+          "title": "mineral-peaks：GPT-6.3 Astra 3D短片与三维场景生成提示词库",
+          "url": "https://github.com/violet-go/mineral-peaks",
+          "why": "薇冷实测GPT-6.3 Astra零视频模型无人值守生成3D短片与三维《千里江山图》后开源的完整提示词仓。",
+          "sender": "薇冷 Violet 黄德翔"
+        },
+        {
+          "title": "vision：通过多轮具体取舍对话对齐项目VISION的开源Skill",
+          "url": "https://github.com/kunchenguid/vision",
+          "why": "12月18日年度收官直播首个实操Prompt的核心Skill，帮人拒绝空洞口号、在问答取舍中锚定真实目标。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "从每天白烧 11 亿 Token到省掉一半额度：拯救 Token 完全排查指南",
+          "url": "https://mp.weixin.qq.com/s/EONeTuDEzR5kc7lkHxk60Q",
+          "why": "夙愿翻查本机17万次请求日志整理的Claude Code/Antigravity/Codex三端通用排查指南，实测省掉过半额度。",
+          "sender": "夙愿学长 北京词元共振 苏鑫清"
+        },
+        {
+          "title": "open-artifacts：支持实时交互与图示呈现的开源Artifacts项目",
+          "url": "https://github.com/openartifactsai/open-artifacts",
+          "why": "呼应群内“HTML一等公民”交互趋势，为Agent输出结果提供直观的实时可视化界面。",
+          "sender": "无忆"
+        }
+      ]
+    }
+  }
+}
